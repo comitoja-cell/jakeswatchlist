@@ -1032,11 +1032,11 @@ button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);co
   <nav class="subnav" aria-label="Insights sections">
     <div class="wrap subnav-inner">
       <a href="#ins-numbers" onclick="return insJump('ins-numbers')">By the numbers</a>
+      <a href="#ins-activity" onclick="return insJump('ins-activity')">When I watch</a>
       <a href="#ins-people" onclick="return insJump('ins-people')">People</a>
       <a href="#ins-year" onclick="return insJump('ins-year')">Year in review</a>
       <a href="#ins-best" onclick="return insJump('ins-best')">Best of</a>
       <a href="#ins-how" onclick="return insJump('ins-how')">How I watch</a>
-      <a href="#ins-activity" onclick="return insJump('ins-activity')">Activity</a>
       <a href="#ins-breakdown" onclick="return insJump('ins-breakdown')">Breakdowns</a>
       <a href="#ins-taste" onclick="return insJump('ins-taste')">Taste profile</a>
       <a href="#ins-trivia" onclick="return insJump('ins-trivia')">Trivia</a>
@@ -1050,6 +1050,28 @@ button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);co
         <div class="bynum-caption" id="byNumCaption"></div>
       </div>
       <div class="bynum-grid" id="byNumGrid"></div>
+    </section>
+
+    <section class="section ins-sec" id="ins-activity">
+      <div class="sec-row">
+        <div class="sec-head"><div class="kicker">Activity</div><h2 class="sec-title">When I <em>watch</em></h2></div>
+        <div class="year-chips" id="hmYears"></div>
+      </div>
+      <div class="stack">
+        <div class="hm-section" id="hmSection">
+          <div class="hm-months-row" id="hmCalGrid"></div>
+          <div class="hm-legend">
+            <div class="hm-legend-swatch hm-inactive"></div><span class="hm-legend-label">No film</span>
+            <div class="hm-legend-swatch hm-active"></div><span class="hm-legend-label">1 film</span>
+            <div class="hm-legend-swatch hm-multi"></div><span class="hm-legend-label">2+ films</span>
+            <div class="hm-legend-swatch hm-inactive hm-today"></div><span class="hm-legend-label">Today</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-h">Films by day of week</div><div class="decade-bars" id="dayBars"></div></div>
+          <div class="card"><div class="card-h">Rating distribution</div><div id="ratingHisto"></div></div>
+        </div>
+      </div>
     </section>
 
     <section class="section ins-sec" id="ins-people">
@@ -1083,25 +1105,6 @@ button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);co
       <div class="sec-head"><div class="kicker">How I watch</div><h2 class="sec-title">Does the <em>company</em> matter?</h2><p class="sec-sub">Whether a film lands better with Tara next to me, on a big screen, or the second time around.</p></div>
       <div class="grid-3 how-grid" id="howGrid"></div>
       <div class="how-foot" id="howFoot"></div>
-    </section>
-
-    <section class="section ins-sec" id="ins-activity">
-      <div class="sec-head"><div class="kicker">Activity</div><h2 class="sec-title">When I <em>watch</em></h2></div>
-      <div class="stack">
-        <div class="hm-section" id="hmSection">
-          <div class="hm-months-row" id="hmCalGrid"></div>
-          <div class="hm-legend">
-            <div class="hm-legend-swatch hm-inactive"></div><span class="hm-legend-label">No film</span>
-            <div class="hm-legend-swatch hm-active"></div><span class="hm-legend-label">1 film</span>
-            <div class="hm-legend-swatch hm-multi"></div><span class="hm-legend-label">2+ films</span>
-            <div class="hm-legend-swatch hm-inactive hm-today"></div><span class="hm-legend-label">Today</span>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="card"><div class="card-h">Films by day of week</div><div class="decade-bars" id="dayBars"></div></div>
-          <div class="card"><div class="card-h">Rating distribution</div><div id="ratingHisto"></div></div>
-        </div>
-      </div>
     </section>
 
     <section class="section ins-sec" id="ins-breakdown">
@@ -3131,6 +3134,8 @@ function _updateStreamCell(filmId, srcs) {
 
 // ══════════ HEATMAP ══════════
 let _hmOffset=0;
+let _hmScope='recent'; // 'recent' (last 12 months) or a year
+function setHmScope(v){_hmScope=v;_hmRender();}
 function buildHeatmap(){_hmOffset=0;_hmRender();}
 function _hmNav(delta){_hmOffset+=delta;_hmRender();}
 function _hmRender(){
@@ -3196,7 +3201,18 @@ function _hmRender(){
     if(st&&st.avgRank!==null&&st.avgRank<bestAvg){bestAvg=st.avgRank;bestMonthKey=mk;}
   });
   const maxCount=Math.max(1,...Object.values(monthStats).map(s=>s.count));
-  grid.innerHTML=months.map(({y,m})=>{
+  // Past a year of diary the calendar would run to dozens of tiles: default to the
+  // last 12 months and offer each year as a chip. Under 12 months nothing changes.
+  const hmYears=[...new Set(months.map(o=>o.y))].sort((a,b)=>b-a);
+  const hmChips=document.getElementById('hmYears');
+  if(months.length<=12){if(hmChips)hmChips.innerHTML='';_hmScope='recent';}
+  else{
+    if(_hmScope!=='recent'&&!hmYears.includes(_hmScope))_hmScope='recent';
+    if(hmChips)hmChips.innerHTML='<button class="'+(_hmScope==='recent'?'active':'')+'" onclick="setHmScope(\'recent\')">Last 12 months</button>'
+      +hmYears.map(y=>'<button class="'+(_hmScope===y?'active':'')+'" onclick="setHmScope('+y+')">'+y+'</button>').join('');
+  }
+  const hmShown=_hmScope==='recent'?months.slice(-12):months.filter(o=>o.y===_hmScope);
+  grid.innerHTML=hmShown.map(({y,m})=>{
     const mk=y+'-'+String(m+1).padStart(2,'0');
     const st=monthStats[mk]||{count:0,pct:0,avgRank:null};
     const isBest=mk===bestMonthKey;
@@ -4472,7 +4488,9 @@ function renderHome(){
   const st=streaks(D);
   const wlMin=WL.reduce((s,id)=>{const wf=film(id);return s+(wf&&wf.rt>0?wf.rt:0);},0);
   const cells=[
-    {n:thisYr.length,l:'Films in '+yr,s:thisYr.length?'On pace for '+pace+' by New Year\'s':'Nothing logged yet this year'},
+    {n:thisYr.length,l:'Films in '+yr,s:(()=>{const prev=D.filter(x=>x.d.startsWith(String(yr-1))).length;
+      if(doy<21)return prev?prev+' in '+(yr-1)+', the number to beat':(thisYr.length?'Off and running':'Nothing logged yet this year');
+      return thisYr.length?'On pace for '+pace+' by New Year\'s':'Nothing logged yet this year';})()},
     {n:Math.round(mins/60)+'<small>hrs</small>',l:'Screen time',s:(mins/1440).toFixed(1)+' full days, all-time'},
     {n:avgR?avgR.toFixed(1)+'<small>★</small>':'–',l:'Average rating',s:'Across '+plural(rated.length,'rated film')},
     {n:st.cur+'<small>wk</small>',l:'Watch streak',s:'Weeks in a row with a film · best '+st.best,hl:st.cur>=4},
@@ -4561,7 +4579,7 @@ function buildFacts(D){
   // ── Pace ──
   const st=streaks(D);
   if(st.best>=3)facts.push({k:'Streak',h:(st.cur>=2?'I\'m on a '+b(st.cur+'-week')+' watching streak. ':'')+'My longest run is '+b(st.best+' weeks')+' in a row with at least one film.'});
-  if(thisYr.length>=5)facts.push({k:'Pace',h:'At this rate I\'ll close out '+yr+' with about '+b(Math.round(thisYr.length/doy*365)+' films')+', one every '+(doy/thisYr.length).toFixed(1)+' days.'});
+  if(thisYr.length>=5&&doy>=21)facts.push({k:'Pace',h:'At this rate I\'ll close out '+yr+' with about '+b(Math.round(thisYr.length/doy*365)+' films')+', one every '+(doy/thisYr.length).toFixed(1)+' days.'});
   {
     const mk=yr+'-'+String(now.getMonth()+1).padStart(2,'0'),dom=now.getDate(),dim=new Date(yr,now.getMonth()+1,0).getDate();
     const mon=group(x=>x.d?x.d.slice(0,7):null),cur=(mon[mk]||[]).length;
@@ -4964,7 +4982,7 @@ function renderYIR(){
   const D=diary().filter(x=>x.d);
   const years=[...new Set(D.map(x=>+x.d.slice(0,4)))].sort((a,b)=>b-a);
   if(!years.length){host.innerHTML='<div class="card"><p class="sec-sub">Log a few films and your year in review will build itself here.</p></div>';chips.innerHTML='';return;}
-  if(!years.includes(_yirYear))_yirYear=years[0];
+  if(!years.includes(_yirYear))_yirYear=(years[1]&&D.filter(x=>+x.d.slice(0,4)===years[0]).length<5)?years[1]:years[0];
   const Y=_yirYear,isNow=Y===new Date().getFullYear();
   chips.innerHTML=years.map(y=>'<button class="'+(y===Y?'active':'')+'" onclick="setYirYear('+y+')">'+y+'</button>').join('');
   const L=D.filter(x=>+x.d.slice(0,4)===Y);
