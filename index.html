@@ -756,6 +756,84 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
   .bynum-cell.wide:last-child{grid-column:span 2}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ═════════ WATCH COUNTS ═════════ */
+.xn{position:absolute;top:8px;right:8px;z-index:2;padding:.1rem .45rem;border-radius:999px;background:rgba(10,12,16,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-family:var(--f-cond);font-weight:700;font-size:.85rem;letter-spacing:.02em;color:var(--teal);box-shadow:0 0 0 1px var(--teal-mid)}
+.viewing .vn{min-width:1.6rem;font-family:var(--f-cond);font-weight:700;color:var(--ink-3)}
+.sri-btns{flex-wrap:wrap;justify-content:flex-end}
+/* ═════════ TOP 3 OF EACH DECADE ═════════ */
+.t3-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.6rem 2rem}
+.t3-label{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding-bottom:.5rem;margin-bottom:.8rem;border-bottom:1px solid var(--line);
+  font-family:var(--f-cond);font-weight:700;font-size:1.25rem;letter-spacing:.06em;color:var(--ink)}
+.t3-label small{font-family:var(--f-body);font-weight:400;font-size:.78rem;letter-spacing:0;color:var(--ink-3)}
+.t3-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.facts-more{display:flex;justify-content:center;margin-top:1.1rem}
+/* ═════════ PEOPLE ═════════ */
+button.person{color:inherit;cursor:pointer}
+button.person .avatar{transition:box-shadow .2s,transform .2s}
+button.person:hover .avatar,button.person:focus-visible .avatar{box-shadow:0 0 0 2px var(--amber);transform:translateY(-2px)}
+button.person:hover .person-n{color:var(--amber)}
+.rail.people-rail{grid-auto-columns:clamp(104px,12vw,128px)}
+.ppl-hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.ppl-hl-c{display:flex;align-items:center;gap:.95rem;padding:1.15rem 1.25rem;background:var(--bg-2);text-align:left;color:inherit;min-width:0}
+.ppl-hl-c:hover{background:var(--bg-3);text-decoration:none}
+.ppl-hl-c .avatar{width:60px;height:60px;flex-shrink:0;font-size:1.1rem}
+.ppl-hl-t{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.ppl-hl-k{font-family:var(--f-cond);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.ppl-hl-n{font-family:var(--f-display);font-weight:500;font-size:1.22rem;line-height:1.15;overflow-wrap:anywhere}
+.ppl-hl-s{font-size:.82rem;color:var(--ink-3);line-height:1.35}
+.duo-av{display:flex;flex-shrink:0}
+.duo-av .avatar{width:48px;height:48px;font-size:.95rem;box-shadow:0 0 0 2px var(--bg-2)}
+.duo-av .avatar + .avatar{margin-left:-14px}
+.ppl-hl-c .duo-av .avatar{width:52px;height:52px}
+.ppl-block{margin-top:clamp(2rem,5vw,3.2rem)}
+.ppl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.ppl-find{flex:1 1 200px;max-width:320px;margin-left:auto}
+.ppl-find .db-search{min-height:42px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink)}
+.ppl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.9rem}
+.pcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:.7rem .9rem;align-items:center;padding:.95rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);text-align:left;color:inherit;min-width:0;transition:border-color .15s,transform .15s}
+.pcard:hover,.pcard:focus-visible{border-color:var(--amber-line);transform:translateY(-2px)}
+.pcard .avatar{width:64px;height:64px;font-size:1.2rem}
+.pcard-main{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.pcard-n{font-weight:600;font-size:1.02rem;line-height:1.2}
+.pcard-i{display:inline-block;min-width:1.5em;margin-right:.15rem;font-family:var(--f-cond);font-weight:700;color:var(--ink-3)}
+.pcard-s{font-size:.82rem;color:var(--ink-2);line-height:1.35}
+.pcard-s b{color:var(--amber);font-weight:700}
+.pcard-films{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;align-items:center}
+.pcard-films .poster{border-radius:4px}
+.pcard-films .poster .ph{display:none}
+.pcard-more{font-family:var(--f-cond);font-weight:700;font-size:.85rem;color:var(--ink-3);text-align:center}
+.ppl-more-row{display:flex;justify-content:center;margin-top:1.2rem}
+.duo-list{padding-block:.4rem}
+.duo{display:flex;align-items:flex-start;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.duo:last-child{border-bottom:0}
+.duo-av.one .avatar{margin-right:14px}
+.duo-main{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.duo-n{font-weight:600;font-size:1rem;line-height:1.3}
+.duo-n button{font-weight:600;text-align:left}
+.duo-n button:hover{color:var(--amber)}
+.duo-s{font-size:.82rem;color:var(--ink-3)}
+.duo-s b{color:var(--amber)}
+.duo-films{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.15rem}
+button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);color:var(--amber)}
+.psheet{display:flex;flex-direction:column;gap:1.5rem;padding:clamp(1.3rem,4vw,2.2rem)}
+.psheet-head{display:flex;align-items:center;gap:clamp(1rem,3vw,1.6rem);padding-right:2.4rem}
+.psheet-head .avatar{width:clamp(88px,18vw,132px);height:clamp(88px,18vw,132px);flex-shrink:0;font-size:2rem}
+.psheet-info{display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.psheet-lede{color:var(--ink-2);font-size:.95rem;line-height:1.5}
+.psheet-lede b,.psheet-note b{color:var(--ink);font-weight:600}
+.psheet-note{color:var(--ink-2);font-size:.92rem;margin-bottom:.8rem}
+.psheet-films{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:1.1rem .9rem}
+@media (max-width:1020px){.ppl-hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .nav-tab{font-size:.64rem;letter-spacing:.08em}
+  .ppl-hl{grid-template-columns:1fr}
+  .ppl-find{max-width:none;margin-left:0;flex-basis:100%}
+  .ppl-grid{grid-template-columns:1fr}
+  .t3-strip{grid-template-columns:1fr}
+  .psheet-films{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style></head>
 <body>
 
@@ -766,6 +844,7 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
       <button class="nav-tab active" data-page="home" onclick="showPage('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
       <button class="nav-tab" data-page="database" onclick="showPage('database')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Movies</button>
       <button class="nav-tab" data-page="rankings" onclick="showPage('rankings')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Rank</button>
+      <button class="nav-tab" data-page="people" onclick="showPage('people')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></svg>People</button>
       <button class="nav-tab" data-page="stats" onclick="showPage('stats')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
     </nav>
     <div class="header-actions">
@@ -795,20 +874,20 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
       <div class="rail" id="rw-tiles"></div>
     </section>
 
+    <section class="section" id="homePeopleSec">
+      <div class="sec-row">
+        <div class="sec-head"><div class="kicker">The regulars</div><h2 class="sec-title">Familiar <em>faces</em></h2></div>
+        <a class="link-more" href="#people" onclick="showPage('people');return false">All people →</a>
+      </div>
+      <div class="rail people-rail" id="homePeople"></div>
+    </section>
+
     <section class="section" id="feedSection">
       <div class="sec-row">
         <div class="sec-head"><div class="kicker">The diary</div><h2 class="sec-title">Latest <em>reviews</em></h2></div>
         <a class="link-more" href="https://letterboxd.com/Jake_Comito/" target="_blank" rel="noopener">Letterboxd ↗</a>
       </div>
       <div class="feed" id="feed"></div>
-    </section>
-
-    <section class="section" id="factsStrip">
-      <div class="sec-row">
-        <div class="sec-head"><div class="kicker">Did you know</div><h2 class="sec-title">The <em>trivia</em> reel</h2></div>
-        <a class="link-more" href="#insights" onclick="showPage('stats');return false">All insights →</a>
-      </div>
-      <div class="facts" id="factsGrid"></div>
     </section>
 
     <section class="section">
@@ -818,6 +897,14 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
         <a class="link-more" href="#rank" onclick="goRanking();return false">Full ranking →</a></div>
       </div>
       <div class="rail top10" id="top10"></div>
+    </section>
+
+    <section class="section" id="factsStrip">
+      <div class="sec-row">
+        <div class="sec-head"><div class="kicker">Did you know</div><h2 class="sec-title">The <em>trivia</em> reel</h2></div>
+        <a class="link-more" href="#insights" onclick="showPage('stats');return false">All insights →</a>
+      </div>
+      <div class="facts" id="factsGrid"></div>
     </section>
 
     <section class="section" id="agent-section">
@@ -859,6 +946,7 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
           <option value="rank">Sort: My ranking</option>
           <option value="date">Sort: Recently watched</option>
           <option value="rating">Sort: Star rating</option>
+          <option value="views">Sort: Most watched</option>
           <option value="alpha">Sort: Title A–Z</option>
           <option value="year">Sort: Release year</option>
           <option value="runtime">Sort: Runtime</option>
@@ -927,18 +1015,31 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
   </div>
 </main>
 
+<!-- ═════════ PEOPLE ═════════ -->
+<main id="page-people" class="page">
+  <div class="wrap page-inner">
+    <div class="page-head">
+      <div class="kicker">The company I keep</div>
+      <h1 class="page-title">Repeat <em>offenders</em></h1>
+      <p class="sec-sub" id="pplSub"></p>
+    </div>
+    <div id="pplBody"></div>
+  </div>
+</main>
+
 <!-- ═════════ INSIGHTS ═════════ -->
 <main id="page-stats" class="page">
   <nav class="subnav" aria-label="Insights sections">
     <div class="wrap subnav-inner">
       <a href="#ins-numbers" onclick="return insJump('ins-numbers')">By the numbers</a>
+      <a href="#ins-people" onclick="return insJump('ins-people')">People</a>
       <a href="#ins-year" onclick="return insJump('ins-year')">Year in review</a>
-      <a href="#ins-taste" onclick="return insJump('ins-taste')">Taste profile</a>
+      <a href="#ins-best" onclick="return insJump('ins-best')">Best of</a>
       <a href="#ins-how" onclick="return insJump('ins-how')">How I watch</a>
       <a href="#ins-activity" onclick="return insJump('ins-activity')">Activity</a>
-      <a href="#ins-best" onclick="return insJump('ins-best')">Best of</a>
       <a href="#ins-breakdown" onclick="return insJump('ins-breakdown')">Breakdowns</a>
-      <a href="#ins-people" onclick="return insJump('ins-people')">People</a>
+      <a href="#ins-taste" onclick="return insJump('ins-taste')">Taste profile</a>
+      <a href="#ins-trivia" onclick="return insJump('ins-trivia')">Trivia</a>
     </div>
   </nav>
   <div class="wrap stats-page">
@@ -948,9 +1049,17 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
         <h1 class="page-title">By the <em>numbers</em></h1>
         <div class="bynum-caption" id="byNumCaption"></div>
       </div>
-      <div class="stack">
-        <div class="bynum-grid" id="byNumGrid"></div>
-        <div class="facts" id="factsAll"></div>
+      <div class="bynum-grid" id="byNumGrid"></div>
+    </section>
+
+    <section class="section ins-sec" id="ins-people">
+      <div class="sec-row">
+        <div class="sec-head"><div class="kicker">People</div><h2 class="sec-title">Familiar <em>faces</em></h2><p class="sec-sub">The actors and directors I keep coming back to. Tap anyone for their films, ranks and what I still haven't seen.</p></div>
+        <a class="link-more" href="#people" onclick="showPage('people');return false">All people →</a>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="card-h">Favorite faces<small>Most films, then best avg. rank</small></div><div id="insActors"></div></div>
+        <div class="card"><div class="card-h">Go-to directors<small>Two or more films</small></div><div id="insDirs"></div></div>
       </div>
     </section>
 
@@ -962,9 +1071,12 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
       <div id="yir"></div>
     </section>
 
-    <section class="section ins-sec" id="ins-taste">
-      <div class="sec-head"><div class="kicker">Taste profile</div><h2 class="sec-title">What I actually <em>go for</em></h2></div>
-      <div class="stack" id="taste"></div>
+    <section class="section ins-sec" id="ins-best">
+      <div class="sec-head"><div class="kicker">Best of</div><h2 class="sec-title">The <em>winners'</em> circle</h2></div>
+      <div class="bom-section" id="bomSection"><div class="card-h">Best new movie of each month<small>First watches only, rewatches sit out</small></div><div class="bom-strip" id="bomStrip"></div></div>
+      <div class="bom-section" id="bodSection"><div class="card-h">Top 3 of each decade<small>By release year, rewatches included</small></div><div class="t3-strip" id="bodStrip"></div></div>
+      <div class="bom-section" id="borSection"><div class="card-h">Most rewatched<small>Every viewing logged in the diary</small></div><div class="bom-strip" id="borStrip"></div></div>
+      <div class="bom-section" id="bogSection"><div class="card-h">Best of each genre</div><div class="bom-strip bog-strip" id="bogStrip"></div></div>
     </section>
 
     <section class="section ins-sec" id="ins-how">
@@ -992,13 +1104,6 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
       </div>
     </section>
 
-    <section class="section ins-sec" id="ins-best">
-      <div class="sec-head"><div class="kicker">Best of</div><h2 class="sec-title">The <em>winners'</em> circle</h2></div>
-      <div class="bom-section" id="bomSection"><div class="card-h">Best of each month</div><div class="bom-strip" id="bomStrip"></div></div>
-      <div class="bom-section" id="bodSection"><div class="card-h">Best of each decade</div><div class="bom-strip" id="bodStrip"></div></div>
-      <div class="bom-section" id="bogSection"><div class="card-h">Best of each genre</div><div class="bom-strip bog-strip" id="bogStrip"></div></div>
-    </section>
-
     <section class="section ins-sec" id="ins-breakdown">
       <div class="sec-head"><div class="kicker">Breakdowns</div><h2 class="sec-title">Eras &amp; <em>genres</em></h2></div>
       <div class="grid-2">
@@ -1010,12 +1115,15 @@ body.rank-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
       </div>
     </section>
 
-    <section class="section ins-sec" id="ins-people">
-      <div class="sec-head"><div class="kicker">People</div><h2 class="sec-title">Repeat <em>offenders</em></h2><p class="sec-sub">Actors and directors who show up in two or more films I've logged.</p></div>
-      <div class="grid-2">
-        <div class="card"><div class="card-h">Actor appearances</div><div id="actorSortControls" class="actor-sort-controls"></div><div class="scroll-list" id="actorList"></div></div>
-        <div class="card"><div class="card-h">Directors</div><div id="directorSortControls" class="actor-sort-controls"></div><div class="scroll-list" id="directorList"></div></div>
-      </div>
+    <section class="section ins-sec" id="ins-taste">
+      <div class="sec-head"><div class="kicker">Taste profile</div><h2 class="sec-title">What I actually <em>go for</em></h2></div>
+      <div class="stack" id="taste"></div>
+    </section>
+
+    <section class="section ins-sec" id="ins-trivia">
+      <div class="sec-head"><div class="kicker">Did you know</div><h2 class="sec-title">The <em>trivia</em> reel</h2></div>
+      <div class="facts" id="factsAll"></div>
+      <div class="facts-more"><button class="btn sm" id="factsMore" onclick="toggleFacts()" style="display:none"></button></div>
     </section>
   </div>
 </main>
@@ -1856,7 +1964,8 @@ function nextRank(){return W.length?Math.max(...W.map(w=>w.rank||0))+1:1}
 //   tg   – the three tags above have been reviewed, so "no" is a real answer and
 //          not just "never filled in". Only tagged entries feed the comparisons.
 //   v    – later viewings of a film already in the diary: [{d,tara,th}].
-//          w.d always stays the date the film was first logged.
+//          w.d always stays the date the film was first logged. Every watch is
+//          counted: viewCount(w) = 1 + v.length, shown as the ×N badge site-wide.
 const TAGS=[
   {k:'rw',label:'Rewatch',short:'Rewatch',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>'},
   {k:'tara',label:'With Tara',short:'Tara',svg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'},
@@ -1879,6 +1988,9 @@ function lastViewing(w){
   (w.v||[]).forEach(x=>{if(x&&x.d&&x.d>=best.d)best={d:x.d,tara:!!x.tara,th:!!x.th,again:true};});
   return best;
 }
+// How many times a film has been watched in the diary: the first log plus every later viewing.
+function viewCount(w){return 1+((w&&w.v)||[]).filter(x=>x&&x.d).length;}
+function countBadge(w){const n=viewCount(w);return n>1?'<span class="xn" title="Watched '+n+' times" aria-label="Watched '+n+' times">×'+n+'</span>':'';}
 // Put one film at an exact position in the all-time order and close the gaps.
 function placeAtRank(id,pos){
   const me=W.find(w=>w.id===id);if(!me)return;
@@ -1972,8 +2084,8 @@ function renderTMDBResults(results, q){
           <div class="sri-title">${m.title}</div>
           <div class="sri-meta">${year}${genre?' · '+genre:''}</div>
         </div>
-        <span class="sri-status">✓ Watched</span>
-        <div class="sri-btns"><button class="sri-btn w" onclick="openModal(${fId})" style="opacity:.7">Edit</button></div>
+        <span class="sri-status">✓ Watched${viewCount(W.find(w=>w.id===fId))>1?' ×'+viewCount(W.find(w=>w.id===fId)):''}</span>
+        <div class="sri-btns"><button class="sri-btn w" onclick="openModal(${fId},'again')">+ Watched again</button><button class="sri-btn s" onclick="openModal(${fId})">Edit</button></div>
       </div>`;
     }
     // Encode movie data for the add function
@@ -2149,7 +2261,7 @@ function searchLocal(q){
           <div class="sri-title">${f.t}</div>
           <div class="sri-meta">${f.y}${f.g?' · '+f.g:''}${f.d?' · '+f.d:''}</div>
         </div>
-        ${watched?`<span class="sri-status">✓ Watched</span><div class="sri-btns"><button class="sri-btn w" onclick="openModal(${f.id})" style="opacity:.7">Edit</button></div>`:`
+        ${watched?`<span class="sri-status">✓ Watched${viewCount(W.find(w=>w.id===f.id))>1?' ×'+viewCount(W.find(w=>w.id===f.id)):''}</span><div class="sri-btns"><button class="sri-btn w" onclick="openModal(${f.id},'again')">+ Watched again</button><button class="sri-btn s" onclick="openModal(${f.id})">Edit</button></div>`:`
         <div class="sri-btns">
           <button class="sri-btn w" onclick="openModal(${f.id})">+ Watched</button>
           ${onWL?`<button class="sri-btn s" disabled style="opacity:.4">Saved</button>`:`<button class="sri-btn s" onclick="addWL(${f.id})">Save</button>`}
@@ -2186,8 +2298,8 @@ function _readModalTags(){
 function _setupModalExtras(mode,existing){
   const rankWrap=document.getElementById('mRankWrap'),rankEl=document.getElementById('mRank');
   const n=W.length;
-  rankWrap.style.display=mode==='again'?'none':'';
-  if(mode==='edit'&&existing){
+  rankWrap.style.display='';
+  if((mode==='edit'||mode==='again')&&existing){
     const pos=W.slice().sort((a,b)=>a.rank-b.rank).findIndex(w=>w.id===existing.id)+1;
     rankEl.value=pos;rankEl.max=n;rankEl.placeholder='';rankEl.dataset.was=pos;
   }else{
@@ -2197,7 +2309,7 @@ function _setupModalExtras(mode,existing){
   document.getElementById('mTags').innerHTML=TAGS.filter(x=>!(mode==='again'&&x.k==='rw')).map(x=>
     '<button type="button" class="tog" data-k="'+x.k+'" aria-pressed="'+(cur&&cur[x.k]?'true':'false')+'" onclick="togPress(this)">'+x.svg+x.label+'</button>').join('');
   document.getElementById('mHint').textContent=mode==='again'
-    ?'This adds another viewing to the film\u2019s entry. Its rank and first-watch date stay as they are.'
+    ?'This adds watch #'+(viewCount(existing)+1)+' to the film\u2019s entry. The first-watch date stays put; change the rank or stars only if this viewing changed my mind.'
     :'Rewatch means I\u2019d seen it before it entered the diary. Rewatches count in the all-time ranking but sit out the best of the year.';
 }
 
@@ -2221,11 +2333,11 @@ function openModal(id,mode){
   const today=new Date().toISOString().split('T')[0];
   document.getElementById('mTitle').textContent=f.t;
   document.getElementById('mMeta').textContent=mMode==='again'
-    ?'Watching it again · first logged '+fmtDate(existing.d)
+    ?'Watch #'+(viewCount(existing)+1)+' · first logged '+fmtDate(existing.d)
     :(f.d?`${f.y} · ${f.g} · Dir. ${f.d}`:`${f.y} · ${f.g}`);
   document.getElementById('mDate').value=(mMode==='edit'&&existing.d)?existing.d:today;
   document.getElementById('mNewFields').style.display='none';
-  document.getElementById('mSaveBtn').textContent=mMode==='edit'?'Save Changes':(mMode==='again'?'Log This Rewatch':'Log This Film');
+  document.getElementById('mSaveBtn').textContent=mMode==='edit'?'Save Changes':(mMode==='again'?'Log Watch #'+(viewCount(existing)+1):'Log This Film');
   _setupModalExtras(mMode,existing);
   // Pre-fill existing rating if already logged
   if(existing && existing.r) setModalStar(existing.r); else resetModalStars();
@@ -2293,6 +2405,8 @@ function saveWatched(){
       const v={d:date};if(tags.tara)v.tara=1;if(tags.th)v.th=1;
       (w.v=w.v||[]).push(v);
       w.v.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+      if(rating&&rating!==w.r)w.r=rating;
+      if(rankIn>=1&&rankIn!==rankWas)placeAtRank(mId,rankIn);
     }else{
       // Update existing entry
       w.d=date;
@@ -2308,9 +2422,10 @@ function saveWatched(){
     WL=WL.filter(x=>x!==mId);
   }
   const loggedTitle = film(mId)?.t; // capture before closeModal() nullifies mId
+  const _nNow=viewCount(W.find(x=>x.id===mId));
   save(); // ← persist FIRST before any render that could throw
   closeModal();closeFilm();closeSearch();
-  if(wasEdit)showToast('Entry updated');else showLbToast(loggedTitle);
+  if(wasEdit)showToast('Entry updated');else if(_nNow>1)showToast('Logged. That\u2019s '+_nNow+' watches of '+loggedTitle);else showLbToast(loggedTitle);
   try { refreshAll(); }
   catch(e) { console.warn('Re-render after log failed:', e); }
 }
@@ -2449,10 +2564,10 @@ function colSort(col){
   if(curSort===col){
     sortDir[col] = sortDir[col]==='asc' ? 'desc' : 'asc';
   } else {
-    sortDir[col] = (col==='date'||col==='year'||col==='runtime') ? 'desc' : 'asc';
+    sortDir[col] = (col==='date'||col==='year'||col==='runtime'||col==='views') ? 'desc' : 'asc';
   }
   curSort=col;
-  ['rank','alpha','genre','director','year','runtime','date'].forEach(c=>{
+  ['rank','alpha','genre','director','year','runtime','date','views'].forEach(c=>{
     const th=document.getElementById('th-'+c);
     if(!th)return;
     const arrow=th.querySelector('.sort-arrow');
@@ -2509,13 +2624,16 @@ const COL_DEFS={
   year:    {id:'th-year',    style:'cursor:pointer;',               sortKey:'year',     label:'Year'},
   runtime: {id:'th-runtime', style:'width:86px;cursor:pointer;white-space:nowrap;', sortKey:'runtime', label:'Runtime'},
   date:    {id:'th-date',    style:'cursor:pointer;',               sortKey:'date',     label:'Date Watched'},
+  views:   {id:'th-views',   style:'width:92px;cursor:pointer;white-space:nowrap;', sortKey:'views', label:'Watches'},
 };
-const DEFAULT_COL_ORDER=['rank','poster','title','review','tags','genre','director','year','runtime','date'];
+const DEFAULT_COL_ORDER=['rank','poster','title','review','tags','genre','director','year','runtime','date','views'];
 let _colOrder=JSON.parse(localStorage.getItem('jwl3_col_order')||'null')||[...DEFAULT_COL_ORDER];
 // Users with a saved column order from before the Runtime column existed: slot it in after Year
 if(!_colOrder.includes('runtime')){const _yi=_colOrder.indexOf('year');_colOrder.splice(_yi>=0?_yi+1:_colOrder.length,0,'runtime');}
 // Same for the Tags column: slot it in after Review
 if(!_colOrder.includes('tags')){const _ri=_colOrder.indexOf('review');_colOrder.splice(_ri>=0?_ri+1:_colOrder.length,0,'tags');}
+// And the Watches column: after Date Watched
+if(!_colOrder.includes('views')){const _di=_colOrder.indexOf('date');_colOrder.splice(_di>=0?_di+1:_colOrder.length,0,'views');}
 let _colDragSrc=null;
 
 function renderHead(){
@@ -2582,7 +2700,7 @@ function renderTable(){
   const showYears=diaryYears();
   const showWas=showSel.value;
   showSel.innerHTML='<option value="">All films</option>'+showYears.map(y=>'<option value="y'+y+'">'+y+' first watches</option>').join('')
-    +'<option value="todo">Not tagged yet</option>';
+    +'<option value="multi">Watched more than once</option><option value="todo">Not tagged yet</option>';
   if([...showSel.options].some(o=>o.value===showWas))showSel.value=showWas;
   const show=showSel.value;
   const showYear=/^y\d{4}$/.test(show)?+show.slice(1):0;
@@ -2590,6 +2708,7 @@ function renderTable(){
   let list=W.slice();
   if(showYear)list=list.filter(w=>isFirstWatchOf(w,showYear));
   else if(show==='todo')list=list.filter(w=>!w.tg);
+  else if(show==='multi')list=list.filter(w=>viewCount(w)>1);
   // Tag chips: every chip that's on must apply
   const tagsOn=TAGS.filter(t=>_tagF[t.k]);
   const tagHost=document.getElementById('dbTags');
@@ -2627,6 +2746,10 @@ function renderTable(){
   else if(curSort==='rating'){
     const dir=sortDir['rating']==='asc'?1:-1;
     list.sort((a,b)=>dir*(_filmRating(a)-_filmRating(b))||a.rank-b.rank);
+  }
+  else if(curSort==='views'){
+    const dir=sortDir['views']==='asc'?1:-1;
+    list.sort((a,b)=>dir*(viewCount(a)-viewCount(b))||a.rank-b.rank);
   }
   renderDiaryGrid(list);
 
@@ -2678,7 +2801,8 @@ function renderTable(){
       director:`<td><div class="mt-year">${f.d}</div></td>`,
       year:`<td><div class="mt-year">${f.y}</div></td>`,
       runtime:`<td><div class="mt-year">${fmtRuntime(f.rt)}</div></td>`,
-      date:`<td><div class="mt-date">${fmtDate(w.d)}</div></td>`,
+      date:`<td><div class="mt-date">${fmtDate(lastViewing(w).d)}</div></td>`,
+      views:`<td><div class="mt-year"${viewCount(w)>1?' style="color:var(--teal);font-weight:700"':''}>${viewCount(w)}×</div></td>`,
     };
     return `<tr class="${isElite?'elite-row':''}">${_colOrder.map(k=>_cells[k]||'').join('')}</tr>`;
   }).join('');
@@ -3023,6 +3147,13 @@ function _hmRender(){
     const f=filmIdx[w.id];
     if(f)dayMap[key].push({t:f.t||'',id:w.id});
   }
+  for(const w of W){
+    const f=filmIdx[w.id];if(!f)continue;
+    (w.v||[]).forEach(x=>{
+      if(!x||!x.d)return;const key=x.d.slice(0,10);
+      (dayMap[key]=dayMap[key]||[]).push({t:(f.t||'')+' (rewatch)',id:w.id});
+    });
+  }
   // Build rank map: date -> [ranks]
   const rankMap={};
   for(const w of W){
@@ -3199,7 +3330,7 @@ async function renderByNumbers(){
   if(!total){
     grid.innerHTML='<div class="bynum-cell" style="grid-column:1/-1;color:var(--white-50);font-style:italic">Log some films to see your stats.</div>';
     if(cap)cap.textContent='';
-    ['bomSection','bodSection','bogSection'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+    ['bomSection','bodSection','borSection','bogSection'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
     return;
   }
   // Averages over COMPLETED calendar periods only, so the numbers stay settled
@@ -3230,7 +3361,7 @@ async function renderByNumbers(){
   if(cap)cap.textContent='Keeping this diary since '+d0.toLocaleString('en-US',{month:'long',year:'numeric'})+'.';
   // Stat cells
   const cells=[
-    {stat:total, sub:'', label:'Films Watched'},
+    {stat:total, sub:(()=>{const v=W.reduce((s,w)=>s+viewCount(w),0);return v>total?v+' viewings with rewatches':'';})(), label:'Films Watched'},
     {stat:avgMonth, sub:'', label:'Per Month'},
     {stat:avgWeek, sub:'', label:'Per Week'},
     {stat:totalMin?daysWatched.toFixed(1):'—', sub:totalMin?(Math.floor(totalMin/60)+'h '+(totalMin%60)+'m'):'', label:'Days Watched'},
@@ -3252,14 +3383,15 @@ async function renderByNumbers(){
   const byMonth=bestBy(w=>w.rw?null:((w.d||'').slice(0,7)||null)); // first watches only
   const monthItems=Object.keys(byMonth).sort().reverse().map(m=>{const p=m.split('-');return {id:byMonth[m].id,rank:byMonth[m].rank,label:new Date(+p[0],+p[1]-1,1).toLocaleString('en-US',{month:'short',year:'numeric'})};});
   _bestStrip(document.getElementById('bomStrip'),document.getElementById('bomSection'),monthItems);
-  // Best of Each Decade — newest decade first
-  const byDecade=bestBy(w=>{const f=film(w.id);return f&&f.y?Math.floor(f.y/10)*10:null;});
-  const decItems=Object.keys(byDecade).map(Number).sort((a,b)=>b-a).map(dec=>({id:byDecade[dec].id,rank:byDecade[dec].rank,label:dec+'s'}));
-  // Current year leads the strip — favorite film released this calendar year
-  const curYear=new Date().getFullYear();
-  const byCurYear=bestBy(w=>{const f=film(w.id);return f&&f.y===curYear?curYear:null;});
-  if(byCurYear[curYear])decItems.unshift({id:byCurYear[curYear].id,rank:byCurYear[curYear].rank,label:String(curYear)});
-  _bestStrip(document.getElementById('bodStrip'),document.getElementById('bodSection'),decItems);
+  // Top 3 of Each Decade — newest decade first, rewatches included
+  const topBy=keyFn=>{const g={};W.slice().sort((a,b)=>(a.rank>0?a.rank:1e9)-(b.rank>0?b.rank:1e9)).forEach(w=>{const k=keyFn(w);if(k==null||k===''||!film(w.id))return;(g[k]=g[k]||[]).push(w.id);});return g;};
+  const byDecade=topBy(w=>{const f=film(w.id);return f&&f.y?Math.floor(f.y/10)*10:null;});
+  const decGroups=Object.keys(byDecade).map(Number).sort((a,b)=>b-a).map(dec=>({label:dec+'s',n:byDecade[dec].length,ids:byDecade[dec].slice(0,3)}));
+  _top3Strip(document.getElementById('bodStrip'),document.getElementById('bodSection'),decGroups);
+  // Most rewatched — every film with more than one viewing, most-watched first
+  const repItems=W.filter(w=>viewCount(w)>1&&film(w.id)).sort((a,b)=>viewCount(b)-viewCount(a)||a.rank-b.rank).slice(0,20)
+    .map(w=>({id:w.id,rank:w.rank,label:viewCount(w)+' watches'}));
+  _bestStrip(document.getElementById('borStrip'),document.getElementById('borSection'),repItems);
   // Best of Each Genre — most-watched genre first
   const byGenre=bestBy(w=>getFilmGenre(w.id)||null);
   const gCounts={};W.forEach(w=>{const g=getFilmGenre(w.id);if(g)gCounts[g]=(gCounts[g]||0)+1;});
@@ -3358,8 +3490,7 @@ function renderStats(){
 
   renderDecades(films);
     renderDays(films);
-    renderActors(films);
-    renderDirectors(films);
+    try{renderPeopleTeasers();}catch(e){console.warn('people teaser failed',e);}
 }
 
 function renderDecades(films){
@@ -3642,125 +3773,285 @@ function _lbClick(e){
 }
 
 
-function renderActors(films,_sort){if(_sort)window._actorSort=_sort;const sortBy=window._actorSort||'count';
-  const el=document.getElementById('actorList');
-  if(!el)return;
-  el.innerHTML='';
-  if(!films.length){
-    el.innerHTML='<div style="color:var(--white-50);font-style:italic;font-size:.9rem">Watch some films to see actor appearances.</div>';
-    return;
-  }
-  // Build map: actor → [{title, year}]
-  const ac={};
-  films.forEach(w=>{
-    filmCast(w.f).forEach(a=>{
-      if(!ac[a])ac[a]=[];
-      ac[a].push({t:w.f.t,y:w.f.y,rank:w.rank});
-    });
+// ══════════ PEOPLE ══════════
+// Actors and directors across the diary. One builder feeds the People page, the
+// Insights and Home teasers and the person sheet, so every count agrees.
+let _pplRole='actors',_pplSort='count',_pplMin=2,_pplAll=false,_pplQ='';
+function fmtRank(v){return '#'+(Math.round(v*10)/10);}
+function peopleData(){
+  const D=diary(),N=D.length,A={},R={};
+  D.forEach(x=>{
+    [...new Set(filmCast(x.f))].forEach(n=>{if(n)(A[n]=A[n]||[]).push(x);});
+    const d=(x.f.d||'').trim();if(d&&d!=='Unknown')(R[d]=R[d]||[]).push(x);
   });
-  // Sort by count desc, then alpha; only show actors in 2+ films
-  const sorted=Object.entries(ac)
-    .filter(([,movies])=>movies.length>=2)
-    .map(([actor,movies])=>{
-      const ranked=movies.filter(m=>m.rank!=null&&m.rank>0);
-      const avgRank=ranked.length?Math.round(ranked.reduce((sum,m)=>sum+m.rank,0)/ranked.length*10)/10:null;
-      return [actor,movies,avgRank];
-    })
-    .sort((a,b)=>{
-      if(sortBy==='count')return b[1].length-a[1].length||a[0].localeCompare(b[0]);
-      if(a[2]==null&&b[2]==null)return a[0].localeCompare(b[0]);
-      if(a[2]==null)return 1;if(b[2]==null)return -1;
-      return a[2]-b[2];
-    });
-
-  const _sc=document.getElementById('actorSortControls');
-  if(_sc)_sc.innerHTML='<span style="font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--white-50);margin-right:.25rem">Sort by</span><button class="db-sort'+(sortBy==='count'?' active':'')+'" onclick="window._actorSort=\'count\';renderStats()">Movie Count</button>'+'<button class="db-sort'+(sortBy==='avg'?' active':'')+'" onclick="window._actorSort=\'avg\';renderStats()">Avg. Rank</button>';
-
-  el.innerHTML=sorted.map(([actor,movies,avgRank],i)=>{
-    const count=movies.length;
-    const pills=movies.sort((a,b)=>a.y-b.y).map(m=>`<span class="actor-film-pill">${m.t} <span style="opacity:.5">${m.y}</span></span>`).join('');
-    const label=count===1?'1 film':`${count} films`;
-    return `<div class="actor-row">
-      <div class="actor-header" onclick="toggleActor(this)">
-        <div class="actor-name">${actor}</div>
-        <div class="actor-meta">
-          <span class="actor-count-label">${label}</span>
-          ${avgRank!=null?'<span class="actor-avg-rank">Avg. Rank: #'+avgRank+'</span>':''}
-        </div>
-        <span class="actor-chevron">▼</span>
-      </div>
-      <div class="actor-films">${pills}</div>
-    </div>`;
-  }).join('');
+  const cut=Math.max(1,Math.ceil(N*0.25));
+  const mk=role=>e=>{
+    const fs=e[1].slice().sort((a,b)=>a.rank-b.rank),r=fs.filter(x=>x.rating>0);
+    return {name:e[0],role,fs,n:fs.length,avgRank:avg(fs.map(x=>x.rank)),avgR:r.length?avg(r.map(x=>x.rating)):0,
+      mins:fs.reduce((s,x)=>s+(x.f.rt>0?x.f.rt:0),0),views:fs.reduce((s,x)=>s+x.n,0),
+      last:fs.reduce((m,x)=>x.last.d>m?x.last.d:m,''),top:fs.filter(x=>x.rank<=cut).length};
+  };
+  return {D,N,actors:Object.entries(A).map(mk('actor')),dirs:Object.entries(R).map(mk('director'))};
 }
-
-function renderDirectors(films,_sort){if(_sort)window._directorSort=_sort;const sortBy=window._directorSort||'count';
-  const el=document.getElementById('directorList');
-  if(!el)return;
-  el.innerHTML='';
-  const _sc=document.getElementById('directorSortControls');
-  if(!films.length){
-    if(_sc)_sc.innerHTML='';
-    el.innerHTML='<div style="color:var(--white-50);font-style:italic;font-size:.9rem">Watch some films to see your directors.</div>';
-    return;
-  }
-  // Build map: director → [{title, year, rank}]
-  const dc={};
-  films.forEach(w=>{
-    const dir=(w.f.d||'').trim();
-    if(!dir)return;
-    if(!dc[dir])dc[dir]=[];
-    dc[dir].push({t:w.f.t,y:w.f.y,rank:w.rank});
+function pplSorted(list,sort){
+  const by={
+    count:(a,b)=>b.n-a.n||a.avgRank-b.avgRank,
+    rank:(a,b)=>a.avgRank-b.avgRank||b.n-a.n,
+    rating:(a,b)=>b.avgR-a.avgR||a.avgRank-b.avgRank,
+    recent:(a,b)=>(a.last<b.last?1:a.last>b.last?-1:0)||b.n-a.n,
+    time:(a,b)=>b.mins-a.mins||b.n-a.n
+  };
+  return list.slice().sort((a,b)=>(by[sort]||by.count)(a,b)||a.name.localeCompare(b.name));
+}
+// Headshots are fetched a dozen at a time so a long list never fires 100 requests at once.
+let _pplQueue=Promise.resolve();
+function ensurePeopleSoon(names){
+  const need=[...new Set(names)].filter(n=>n&&_people[n]===undefined);
+  for(let i=0;i<need.length;i+=12){const c=need.slice(i,i+12);_pplQueue=_pplQueue.then(()=>ensurePeople(c)).catch(()=>{});}
+}
+function personBtn(p,sub){
+  return '<button class="person" data-pn="'+esc(p.name)+'" data-pr="'+p.role+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+avatarHTML(p.name)
+    +'<span class="person-n">'+esc(p.name)+'</span><span class="person-s">'+(sub!=null?sub:plural(p.n,'film')+' · Avg. rank '+fmtRank(p.avgRank))+'</span></button>';
+}
+// Pairs who keep turning up together. Sequels would otherwise flood the list with every
+// combination of the same cast, so only one pairing is kept per identical set of films.
+function pplDuos(P){
+  const m={};
+  P.D.forEach(x=>{
+    const cast=[...new Set(filmCast(x.f))].filter(Boolean),d=(x.f.d||'').trim();
+    const add=(a,ra,b,rb)=>{const k=ra+'|'+a+'||'+rb+'|'+b;(m[k]=m[k]||{a,ra,b,rb,fs:[]}).fs.push(x);};
+    if(d&&d!=='Unknown')cast.forEach(a=>{if(a!==d)add(d,'director',a,'actor');});
+    for(let i=0;i<cast.length;i++)for(let j=i+1;j<cast.length;j++){const p=[cast[i],cast[j]].sort();add(p[0],'actor',p[1],'actor');}
   });
-  // Sort by count desc, then alpha; only show directors with 2+ films
-  const sorted=Object.entries(dc)
-    .filter(([,movies])=>movies.length>=2)
-    .map(([director,movies])=>{
-      const ranked=movies.filter(m=>m.rank!=null&&m.rank>0);
-      const avgRank=ranked.length?Math.round(ranked.reduce((sum,m)=>sum+m.rank,0)/ranked.length*10)/10:null;
-      return [director,movies,avgRank];
-    })
-    .sort((a,b)=>{
-      if(sortBy==='count')return b[1].length-a[1].length||a[0].localeCompare(b[0]);
-      if(a[2]==null&&b[2]==null)return a[0].localeCompare(b[0]);
-      if(a[2]==null)return 1;if(b[2]==null)return -1;
-      return a[2]-b[2];
-    });
+  const cnt={};P.actors.forEach(p=>{cnt['actor|'+p.name]=p.n;});P.dirs.forEach(p=>{cnt['director|'+p.name]=p.n;});
+  const weight=o=>(o.ra==='director'?1000:0)+(cnt[o.ra+'|'+o.a]||0)+(cnt[o.rb+'|'+o.b]||0);
+  const sets={};
+  Object.values(m).filter(o=>o.fs.length>=2).forEach(o=>{
+    const k=o.fs.map(x=>x.id).sort((a,b)=>a-b).join(',');
+    const cur=sets[k];
+    if(!cur){o.more=0;sets[k]=o;}
+    else if(weight(o)>weight(cur)){o.more=cur.more+1;sets[k]=o;}
+    else cur.more++;
+  });
+  return Object.values(sets).map(o=>{o.fs.sort((a,b)=>a.rank-b.rank);o.avgRank=avg(o.fs.map(x=>x.rank));return o;})
+    .sort((a,b)=>b.fs.length-a.fs.length||a.avgRank-b.avgRank);
+}
+function setPpl(k,v){
+  if(k==='role')_pplRole=v;else if(k==='sort')_pplSort=v;else if(k==='min')_pplMin=v;else if(k==='all')_pplAll=!!v;
+  if(k!=='all')_pplAll=false;
+  renderPeople();
+}
+function pplSearch(v){_pplQ=String(v||'').trim().toLowerCase();_pplGrid();}
+function _pplList(P){
+  return pplSorted((_pplRole==='actors'?P.actors:P.dirs).filter(p=>p.n>=_pplMin&&(!_pplQ||p.name.toLowerCase().includes(_pplQ))),_pplSort);
+}
+function _pplGrid(P){
+  const el=document.getElementById('pplGrid');if(!el)return;
+  P=P||peopleData();
+  const list=_pplList(P),shown=_pplAll?list:list.slice(0,24);
+  const stat=p=>{
+    const bits=[plural(p.n,'film'),'Avg. rank <b>'+fmtRank(p.avgRank)+'</b>'];
+    if(_pplSort==='rating'&&p.avgR)bits.push(fmtRating(p.avgR)+'★');
+    else if(_pplSort==='time'&&p.mins)bits.push(Math.round(p.mins/60)+' hrs');
+    else if(_pplSort==='recent'&&p.last)bits.push('Last '+esc(fmtDate(p.last).replace(/, \d{4}$/,'')));
+    else if(p.avgR)bits.push(fmtRating(p.avgR)+'★');
+    return bits.join(' · ');
+  };
+  el.innerHTML=shown.length?shown.map((p,i)=>'<button class="pcard" data-pn="'+esc(p.name)+'" data-pr="'+p.role+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'
+      +avatarHTML(p.name)
+      +'<span class="pcard-main"><span class="pcard-n"><span class="pcard-i">'+(i+1)+'</span>'+esc(p.name)+'</span><span class="pcard-s">'+stat(p)+'</span></span>'
+      +'<span class="pcard-films">'+p.fs.slice(0,6).map(x=>posterHTML(x.f,'w92')).join('')+(p.n>6?'<span class="pcard-more">+'+(p.n-6)+'</span>':'')+'</span></button>').join('')
+    :'<p class="sec-sub" style="grid-column:1/-1">'+(_pplQ?'Nobody matches that search.':'Nobody has '+(_pplMin>1?_pplMin+' or more films':'a film')+' in the diary yet.')+'</p>';
+  const more=document.getElementById('pplMore');
+  if(more){more.style.display=list.length>24?'':'none';more.textContent=_pplAll?'Show the top 24':'Show all '+list.length;more.onclick=()=>setPpl('all',!_pplAll);}
+  const cnt=document.getElementById('pplCount');
+  if(cnt)cnt.textContent=plural(list.length,_pplRole==='actors'?'actor':'director')+(_pplMin>1?' with '+_pplMin+'+ films':'');
+  hydratePosters();
+  ensurePeopleSoon(shown.map(p=>p.name));
+}
+function renderPeople(){
+  const host=document.getElementById('pplBody');if(!host)return;
+  const P=peopleData();
+  const A2=P.actors.filter(p=>p.n>=2),R2=P.dirs.filter(p=>p.n>=2);
+  const sub=document.getElementById('pplSub');
+  if(sub)sub.textContent=P.N?plural(P.actors.length,'actor')+' and '+plural(P.dirs.length,'director')+' across '+plural(P.N,'film')+'. '
+    +A2.length+' of the actors and '+R2.length+' of the directors have turned up more than once.':'';
+  if(P.N<3){host.innerHTML='<div class="card"><p class="sec-sub">Log a few films and the people in them will show up here.</p></div>';return;}
 
-  if(!sorted.length){
-    if(_sc)_sc.innerHTML='';
-    el.innerHTML='<div style="color:var(--white-50);font-style:italic;font-size:.9rem">Directors show up here once you\'ve watched 2+ of their films.</div>';
-    return;
+  // ── Headline cards ──
+  const duos=pplDuos(P);
+  const hl=[];
+  const card=(k,p,s)=>{if(p)hl.push('<button class="ppl-hl-c" data-pn="'+esc(p.name)+'" data-pr="'+p.role+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+avatarHTML(p.name)
+    +'<span class="ppl-hl-t"><span class="ppl-hl-k">'+k+'</span><span class="ppl-hl-n">'+esc(p.name)+'</span><span class="ppl-hl-s">'+s(p)+'</span></span></button>');};
+  const aCount=pplSorted(A2,'count')[0];
+  const a3=A2.filter(p=>p.n>=3),aRank=pplSorted(a3.length?a3:A2,'rank')[0];
+  const aTime=pplSorted(P.actors,'time')[0];
+  const dCount=pplSorted(R2,'count')[0],dRank=pplSorted(R2,'rank')[0];
+  card('Most-seen face',aCount,p=>plural(p.n,'film')+' · avg. rank '+fmtRank(p.avgRank));
+  card('Best-ranked regular',aRank,p=>'Avg. rank '+fmtRank(p.avgRank)+' across '+plural(p.n,'film'));
+  card('Most screen time',aTime&&aTime.mins?aTime:null,p=>(p.mins/60).toFixed(1)+' hours across '+plural(p.n,'film'));
+  card('Go-to director',dCount,p=>plural(p.n,'film')+' · avg. rank '+fmtRank(p.avgRank));
+  card('Best-ranked director',dRank,p=>'Avg. rank '+fmtRank(p.avgRank)+' across '+plural(p.n,'film'));
+  if(duos[0])hl.push('<a class="ppl-hl-c" href="#ppl-duos" onclick="return insJump(\'ppl-duos\')"><span class="duo-av">'+avatarHTML(duos[0].a)+avatarHTML(duos[0].b)+'</span>'
+    +'<span class="ppl-hl-t"><span class="ppl-hl-k">Favorite pairing</span><span class="ppl-hl-n">'+esc(duos[0].a)+' &amp; '+esc(duos[0].b)+'</span><span class="ppl-hl-s">'+plural(duos[0].fs.length,'film')+' together · avg. rank '+fmtRank(duos[0].avgRank)+'</span></span></a>');
+
+  // ── Leaderboard controls ──
+  const seg=(cur,opts,key)=>opts.map(o=>'<button class="'+(cur===o[0]?'active':'')+'" onclick="setPpl(\''+key+'\','+(typeof o[0]==='number'?o[0]:'\''+o[0]+'\'')+')">'+o[1]+'</button>').join('');
+  const sorts=[['count','Most films'],['rank','Best avg. rank'],['rating','Best rating'],['recent','Most recent'],['time','Screen time']];
+  const board='<section class="ppl-block" id="ppl-board">'
+    +'<div class="ppl-bar"><div class="seg" role="group" aria-label="Actors or directors">'+seg(_pplRole,[['actors','Actors<span class="n">'+A2.length+'</span>'],['dirs','Directors<span class="n">'+R2.length+'</span>']],'role')+'</div>'
+      +'<div class="seg sm" role="group" aria-label="Minimum films">'+seg(_pplMin,[[2,'2+ films'],[3,'3+'],[1,'Everyone']],'min')+'</div>'
+      +'<div class="db-search-wrap ppl-find"><input class="db-search" id="pplFind" type="search" placeholder="Find a person…" value="'+esc(_pplQ)+'" oninput="pplSearch(this.value)" aria-label="Find a person"></div></div>'
+    +'<div class="actor-sort-controls"><span class="db-tags-lbl">Sort by</span>'+sorts.map(s=>'<button class="db-sort'+(_pplSort===s[0]?' active':'')+'" onclick="setPpl(\'sort\',\''+s[0]+'\')">'+s[1]+'</button>').join('')+'</div>'
+    +'<div class="count-line" id="pplCount"></div>'
+    +'<div class="ppl-grid" id="pplGrid"></div>'
+    +'<div class="ppl-more-row"><button class="btn sm" id="pplMore" style="display:none"></button></div></section>';
+
+  // ── Pairings ──
+  const duoRow=o=>'<div class="duo"><span class="duo-av">'+avatarHTML(o.a)+avatarHTML(o.b)+'</span>'
+    +'<div class="duo-main"><div class="duo-n"><button data-pn="'+esc(o.a)+'" data-pr="'+o.ra+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+esc(o.a)+'</button> &amp; '
+      +'<button data-pn="'+esc(o.b)+'" data-pr="'+o.rb+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+esc(o.b)+'</button></div>'
+    +'<div class="duo-s">'+(o.ra==='director'?'Director and actor':'On screen together')+' · '+plural(o.fs.length,'film')+' · avg. rank <b>'+fmtRank(o.avgRank)+'</b>'+(o.more?' · plus '+plural(o.more,'other pairing')+' from the same films':'')+'</div>'
+    +'<div class="duo-films">'+o.fs.map(x=>'<button class="actor-film-pill" onclick="openFilm('+x.id+')">'+esc(x.f.t)+' <span style="opacity:.5">#'+x.rank+'</span></button>').join('')+'</div></div></div>';
+  const duoBlock=duos.length?'<section class="ppl-block ins-sec" id="ppl-duos"><div class="sec-head"><div class="kicker">Pairings</div><h2 class="sec-title">Better <em>together</em></h2>'
+    +'<p class="sec-sub">People who have shared two or more films in the diary.</p></div><div class="card duo-list">'+duos.slice(0,12).map(duoRow).join('')+'</div></section>':'';
+
+  // ── Regulars with something waiting on the watch list ──
+  const regs={};A2.forEach(p=>{regs['actor|'+p.name]=p;});R2.forEach(p=>{regs['director|'+p.name]=p;});
+  const deck={};
+  WL.map(film).filter(Boolean).forEach(f=>{
+    const d=(f.d||'').trim();
+    if(regs['director|'+d])(deck['director|'+d]=deck['director|'+d]||[]).push(f);
+    (f.a||[]).forEach(n=>{if(regs['actor|'+n])(deck['actor|'+n]=deck['actor|'+n]||[]).push(f);});
+  });
+  const deckRows=Object.keys(deck).map(k=>({p:regs[k],fs:deck[k]})).sort((a,b)=>b.fs.length-a.fs.length||b.p.n-a.p.n).slice(0,10);
+  const deckBlock=deckRows.length?'<section class="ppl-block ins-sec" id="ppl-deck"><div class="sec-head"><div class="kicker">On deck</div><h2 class="sec-title">More from the <em>regulars</em></h2>'
+    +'<p class="sec-sub">Films already on the watch list that feature people I keep coming back to.</p></div><div class="card duo-list">'
+    +deckRows.map(r=>'<div class="duo"><span class="duo-av one">'+avatarHTML(r.p.name)+'</span><div class="duo-main"><div class="duo-n"><button data-pn="'+esc(r.p.name)+'" data-pr="'+r.p.role+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+esc(r.p.name)+'</button></div>'
+      +'<div class="duo-s">'+(r.p.role==='director'?'Director':'Actor')+' · '+plural(r.p.n,'film')+' in the diary · '+r.fs.length+' queued up</div>'
+      +'<div class="duo-films">'+r.fs.map(f=>'<button class="actor-film-pill" onclick="openFilm('+f.id+')">'+esc(f.t)+' <span style="opacity:.5">'+esc(f.y||'')+'</span></button>').join('')+'</div></div></div>').join('')
+    +'</div></section>':'';
+
+  host.innerHTML=(hl.length?'<div class="ppl-hl">'+hl.join('')+'</div>':'')+board+duoBlock+deckBlock;
+  _pplGrid(P);
+  const names=[];[aCount,aRank,aTime,dCount,dRank].forEach(p=>{if(p)names.push(p.name);});
+  duos.slice(0,12).forEach(o=>{names.push(o.a,o.b);});deckRows.forEach(r=>names.push(r.p.name));
+  ensurePeopleSoon(names);
+}
+// Compact versions for Insights and Home
+function renderPeopleTeasers(){
+  const insA=document.getElementById('insActors'),insD=document.getElementById('insDirs'),home=document.getElementById('homePeople');
+  if(!insA&&!home)return;
+  const P=peopleData();
+  const acts=pplSorted(P.actors.filter(p=>p.n>=2),'count'),dirs=pplSorted(P.dirs.filter(p=>p.n>=2),'count');
+  const names=[];
+  if(insA){
+    insA.innerHTML=acts.length?'<div class="people">'+acts.slice(0,12).map(p=>personBtn(p)).join('')+'</div>':'<p class="sec-sub">No actor has appeared twice yet.</p>';
+    acts.slice(0,12).forEach(p=>names.push(p.name));
   }
-
-  if(_sc)_sc.innerHTML='<span style="font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--white-50);margin-right:.25rem">Sort by</span><button class="db-sort'+(sortBy==='count'?' active':'')+'" onclick="window._directorSort=\'count\';renderStats()">Movie Count</button>'+'<button class="db-sort'+(sortBy==='avg'?' active':'')+'" onclick="window._directorSort=\'avg\';renderStats()">Avg. Rank</button>';
-
-  el.innerHTML=sorted.map(([director,movies,avgRank],i)=>{
-    const count=movies.length;
-    const pills=movies.sort((a,b)=>a.y-b.y).map(m=>`<span class="actor-film-pill">${m.t} <span style="opacity:.5">${m.y}</span></span>`).join('');
-    const label=count===1?'1 film':`${count} films`;
-    return `<div class="actor-row">
-      <div class="actor-header" onclick="toggleActor(this)">
-        <div class="actor-name">${director}</div>
-        <div class="actor-meta">
-          <span class="actor-count-label">${label}</span>
-          ${avgRank!=null?'<span class="actor-avg-rank">Avg. Rank: #'+avgRank+'</span>':''}
-        </div>
-        <span class="actor-chevron">▼</span>
-      </div>
-      <div class="actor-films">${pills}</div>
-    </div>`;
-  }).join('');
+  if(insD){
+    insD.innerHTML=dirs.length?'<div class="people">'+dirs.slice(0,8).map(p=>personBtn(p)).join('')+'</div>':'<p class="sec-sub">No director has appeared twice yet.</p>';
+    dirs.slice(0,8).forEach(p=>names.push(p.name));
+  }
+  if(home){
+    const sec=document.getElementById('homePeopleSec');
+    const row=acts.slice(0,8).map(p=>personBtn(p,plural(p.n,'film')+' · avg. '+fmtRank(p.avgRank)))
+      .concat(dirs.slice(0,4).map(p=>personBtn(p,'Director · '+plural(p.n,'film'))));
+    if(sec)sec.style.display=row.length?'':'none';
+    home.innerHTML=row.join('');
+    acts.slice(0,8).concat(dirs.slice(0,4)).forEach(p=>names.push(p.name));
+  }
+  ensurePeopleSoon(names);
 }
 
-function toggleActor(header){
-  const films=header.nextElementSibling;
-  const chevron=header.querySelector('.actor-chevron');
-  const isOpen=films.classList.contains('open');
-  films.classList.toggle('open',!isOpen);
-  chevron.classList.toggle('open',!isOpen);
+// ── Person sheet ──
+let _pid=lsGet('jwl3_pid',{});
+function pplFind(t){closeFilm();openSearch();const i=document.getElementById('searchInput');i.value=t;doSearch(t);}
+function openPerson(name,role){
+  const P=peopleData();
+  role=role==='director'?'director':'actor';
+  const p=(role==='director'?P.dirs:P.actors).find(q=>q.name===name);if(!p)return;
+  closeSearch();
+  const co={};
+  p.fs.forEach(x=>{
+    new Set(filmCast(x.f)).forEach(n=>{if(n&&n!==name)(co['actor|'+n]=co['actor|'+n]||{name:n,role:'actor',c:0}).c++;});
+    const d=(x.f.d||'').trim();
+    if(d&&d!=='Unknown'&&d!==name)(co['director|'+d]=co['director|'+d]||{name:d,role:'director',c:0}).c++;
+  });
+  const collab=Object.values(co).filter(o=>o.c>=2).sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name)).slice(0,8);
+  const wl=WL.map(film).filter(f=>f&&(role==='director'?(f.d||'').trim()===name:(f.a||[]).includes(name)));
+  const alsoDir=role==='actor'&&P.dirs.find(q=>q.name===name),alsoAct=role==='director'&&P.actors.find(q=>q.name===name);
+  const dim=s=>' <span style="color:var(--ink-3);font-weight:400">'+s+'</span>';
+  const facts=[
+    ['Films',p.n+dim('of '+P.N)],
+    ['Avg. rank',fmtRank(p.avgRank)],
+    ['Avg. rating',p.avgR?fmtRating(p.avgR)+'★':'–'],
+    ['Screen time',p.mins?(p.mins/60).toFixed(1)+dim('hrs'):'–'],
+    ['In my top 25%',p.top+dim('of '+p.n)]
+  ];
+  if(p.views>p.n)facts.push(['Total viewings',p.views]);
+  const span=p.fs.map(x=>x.f.y).filter(y=>y>1880);
+  const lede=p.n>1
+    ?'Best with me: <b>'+esc(p.fs[0].f.t)+'</b> at #'+p.fs[0].rank+'. Lowest: <b>'+esc(p.fs[p.n-1].f.t)+'</b> at #'+p.fs[p.n-1].rank+'.'+(span.length>1&&Math.max(...span)!==Math.min(...span)?' Films from '+Math.min(...span)+' to '+Math.max(...span)+'.':'')
+    :'One film in the diary so far: <b>'+esc(p.fs[0].f.t)+'</b>, at #'+p.fs[0].rank+'.';
+  const other=alsoDir||alsoAct;
+  document.getElementById('sheetContent').innerHTML='<div class="psheet">'
+    +'<div class="psheet-head">'+avatarHTML(name)+'<div class="psheet-info"><div class="kicker">'+(role==='director'?'Director':'Actor')+'</div>'
+      +'<h2 class="sheet-title" id="sheetTitle">'+esc(name)+'</h2><p class="psheet-lede">'+lede+'</p>'
+      +(other?'<div><button class="btn sm" data-pn="'+esc(name)+'" data-pr="'+other.role+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">Also '+(other.role==='director'?'directed':'acted in')+' '+plural(other.n,'film')+' →</button></div>':'')
+    +'</div></div>'
+    +'<div class="sheet-facts">'+facts.map(f=>'<div><div class="sf-k">'+f[0]+'</div><div class="sf-v num">'+f[1]+'</div></div>').join('')+'</div>'
+    +'<div><div class="sf-k" style="margin-bottom:.7rem">In the diary, best first</div><div class="psheet-films">'+p.fs.map(x=>cardHTML(x,{badge:true})).join('')+'</div></div>'
+    +(collab.length?'<div><div class="sf-k" style="margin-bottom:.5rem">Keeps working with</div><div class="cast">'+collab.map(o=>'<button class="chip" data-pn="'+esc(o.name)+'" data-pr="'+o.role+'" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+esc(o.name)+' · '+o.c+'</button>').join('')+'</div></div>':'')
+    +(wl.length?'<div><div class="sf-k" style="margin-bottom:.5rem">On the watch list</div><div class="cast">'+wl.map(f=>'<button class="chip amber" onclick="openFilm('+f.id+')">'+esc(f.t)+' · '+esc(f.y||'')+'</button>').join('')+'</div></div>':'')
+    +'<div id="psUnseen"></div>'
+    +'</div>';
+  const ov=document.getElementById('filmSheet');
+  const key=role+'|'+name;
+  ov.dataset.fid='';ov.dataset.person=key;
+  ov.classList.add('open');ov.scrollTop=0;_lockScroll();
+  hydratePosters();
+  ensurePeopleSoon([name]);
+  _loadUnseen(p,key,P);
 }
-
+// "What haven't I seen?" — the person's best-known films from TMDB, minus the diary.
+async function _loadUnseen(p,key,P){
+  if(!tmdbReady())return;
+  const host=()=>{const ov=document.getElementById('filmSheet');return ov.classList.contains('open')&&ov.dataset.person===key?document.getElementById('psUnseen'):null;};
+  try{
+    const H={headers:{Authorization:'Bearer '+TMDB_TOKEN}};
+    let id=_pid[p.name];
+    if(!id){
+      const r=await fetch(TMDB_BASE+'/search/person?query='+encodeURIComponent(p.name)+'&page=1',H);if(!r.ok)return;
+      const d=await r.json();id=d.results&&d.results[0]&&d.results[0].id;if(!id)return;
+      _pid[p.name]=id;lsSet('jwl3_pid',_pid);
+    }
+    const r=await fetch(TMDB_BASE+'/person/'+id+'/movie_credits?language=en-US',H);if(!r.ok)return;
+    const d=await r.json();
+    const today=new Date().toISOString().slice(0,10);
+    const raw=p.role==='director'?(d.crew||[]).filter(c=>c.job==='Director'):(d.cast||[]).filter(c=>!isCameoRole({character:c.character,name:p.name}));
+    const seenId=new Set(),list=[];
+    raw.forEach(c=>{
+      if(!c||!c.id||seenId.has(c.id))return;seenId.add(c.id);
+      if(!c.release_date||c.release_date>today||(c.genre_ids||[]).includes(99)||!(c.vote_count>=50))return;
+      list.push(c);
+    });
+    list.sort((a,b)=>b.vote_count-a.vote_count);
+    const known=list.slice(0,20);
+    if(known.length<3)return;
+    const haveId=new Set(P.D.map(x=>x.f.tmdbId).filter(Boolean));
+    const haveKey=new Set(P.D.map(x=>normalizeTitle(x.f.t)+'|'+x.f.y));
+    const seen=c=>haveId.has(c.id)||haveKey.has(normalizeTitle(c.title||'')+'|'+(+c.release_date.slice(0,4)));
+    const nSeen=known.filter(seen).length,unseen=known.filter(c=>!seen(c)).slice(0,8);
+    const el=host();if(!el)return;
+    const onWL=c=>WL.some(wid=>{const f=film(wid);return f&&f.tmdbId===c.id;});
+    el.innerHTML='<div class="sf-k" style="margin-bottom:.3rem">Still to see</div>'
+      +'<p class="psheet-note">I\'ve seen <b>'+nSeen+' of '+(p.role==='director'?'the ':'their ')+known.length+' best-known films</b>'+(p.role==='director'?' they directed':'')+'.'+(unseen.length?' The biggest gaps, by popularity:':' Nothing major left.')+'</p>'
+      +(unseen.length?'<div class="psheet-films">'+unseen.map(c=>'<button class="pc" data-t="'+esc(c.title||'')+'" onclick="pplFind(this.dataset.t)" title="Search to log or save">'
+        +'<span class="poster"><span class="ph">'+esc(c.title||'')+'</span>'+(c.poster_path?'<img loading="lazy" alt="" src="'+IMG_BASE+'w342'+esc(c.poster_path)+'" onload="this.classList.add(\'ld\')" onerror="this.remove()">':'')+'</span>'
+        +'<span class="pc-title">'+esc(c.title||'')+'</span><span class="pc-meta"><span>'+esc(c.release_date.slice(0,4))+'</span>'+(onWL(c)?'<span style="color:var(--amber)">On watch list</span>':'')+'</span></button>').join('')+'</div>':'');
+  }catch(e){}
+}
 
 function fmtDate(d){if(!d)return'–';return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
 let tT;
@@ -3852,7 +4143,7 @@ function diary(){
   return W.map(w=>{
     const f=film(w.id);if(!f)return null;
     const rev=findLbReview(f.t,f.y);
-    return {w,f,id:w.id,d:w.d||'',rank:pos[w.id],yrank:ypos[w.id]||0,rw:!!w.rw,last:lastViewing(w),rating:_filmRating(w),rev:reviewParts(rev),lb:rev};
+    return {w,f,id:w.id,d:w.d||'',rank:pos[w.id],yrank:ypos[w.id]||0,rw:!!w.rw,n:viewCount(w),last:lastViewing(w),rating:_filmRating(w),rev:reviewParts(rev),lb:rev};
   }).filter(Boolean);
 }
 function byRecent(a,b){return (dateOf(b.last.d)-dateOf(a.last.d))||(b.id-a.id);}
@@ -3860,7 +4151,7 @@ function cardHTML(x,o){
   o=o||{};const f=x.f;
   const rk=o.rank!=null?o.rank:x.rank;
   const badge=o.badge?'<span class="badge'+(rk===1?' top':'')+'">#'+rk+'</span>':'';
-  return '<button class="pc" onclick="openFilm('+f.id+')">'+posterHTML(f,'w342',badge+tagIcons(x.w))
+  return '<button class="pc" onclick="openFilm('+f.id+')">'+posterHTML(f,'w342',badge+countBadge(x.w)+tagIcons(x.w))
     +'<span class="pc-title">'+esc(f.t)+'</span>'
     +'<span class="pc-meta"><span>'+esc(o.sub!=null?o.sub:(f.y||''))+'</span>'+(x.rating?starsHTML(x.rating):'')+'</span></button>';
 }
@@ -3943,14 +4234,14 @@ function tipList(title,sub,films){
 }
 
 // ══════════ NAV / ROUTING ══════════
-const PAGE_HASH={home:'home',database:'movies',rankings:'rank',stats:'insights'};
+const PAGE_HASH={home:'home',database:'movies',rankings:'rank',people:'people',stats:'insights'};
 function showPage(p,opts){
   if(!document.getElementById('page-'+p))p='home';
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.page===p));
   document.getElementById('page-'+p).classList.add('active');
   closeFilm();closeSearch();
-  const r={home:renderHome,database:()=>{renderTable();renderWL();},rankings:renderRankings,stats:renderStats};
+  const r={home:renderHome,database:()=>{renderTable();renderWL();},rankings:renderRankings,people:renderPeople,stats:renderStats};
   try{r[p]&&r[p]();}catch(e){console.warn('render failed',e);}
   if(!(opts&&opts.keepScroll))window.scrollTo(0,0);
   const h='#'+PAGE_HASH[p];
@@ -3985,7 +4276,7 @@ function canonCast(){
 function refreshAll(){
   try{canonCast();}catch(e){}
   _castExtra=null;
-  [renderHome,renderTable,renderWL,renderRankings,renderStats].forEach(fn=>{try{fn();}catch(e){console.warn('render failed',e);}});
+  [renderHome,renderTable,renderWL,renderRankings,renderPeople,renderStats].forEach(fn=>{try{fn();}catch(e){console.warn('render failed',e);}});
 }
 
 // ══════════ OVERLAYS ══════════
@@ -4040,18 +4331,23 @@ async function openFilm(id){
     facts.push(['All-time rank','#'+x.rank+' <span style="color:var(--ink-3);font-weight:400">of '+total+'</span>']);
     if(x.yrank){const yy=+x.d.slice(0,4);facts.push([yy+' rank','#'+x.yrank+' <span style="color:var(--ink-3);font-weight:400">of '+W.filter(w=>isFirstWatchOf(w,yy)).length+' first watches</span>']);}
     facts.push([(x.w.v&&x.w.v.length)?'First logged':'Watched',esc(fmtDate(x.d))]);
+    facts.push(['Times watched',x.n+'× <span style="color:var(--ink-3);font-weight:400">'+(x.n>1?'last '+esc(fmtDate(x.last.d).replace(/, \d{4}$/,'')):(x.rw?'in the diary':'so far'))+'</span>']);
   }
   const tagChips=x?TAGS.map(t=>'<button type="button" class="tog" aria-pressed="'+(x.w[t.k]?'true':'false')+'" title="Tap to turn '+(x.w[t.k]?'off':'on')+'" onclick="sheetTag('+id+',\''+t.k+'\')">'+t.svg+esc(t.label)+'</button>').join(''):'';
-  const again=(x&&x.w.v&&x.w.v.length)?'<div><div class="sf-k" style="margin-bottom:.5rem">Watched again</div><div class="viewings">'
-    +x.w.v.map((v,i)=>'<div class="viewing"><span>'+esc(fmtDate(v.d))+'</span>'+tagIcons(v,'tags-inline')
+  const again=(x&&x.w.v&&x.w.v.length)?'<div><div class="sf-k" style="margin-bottom:.5rem">Every watch · '+x.n+' in the diary</div><div class="viewings">'
+    +'<div class="viewing"><span class="vn">1</span><span>'+esc(fmtDate(x.d))+'</span>'+tagIcons({tara:x.w.tara,th:x.w.th},'tags-inline')+'</div>'
+    +x.w.v.map((v,i)=>'<div class="viewing"><span class="vn">'+(i+2)+'</span><span>'+esc(fmtDate(v.d))+'</span>'+tagIcons(v,'tags-inline')
       +'<button class="viewing-x" onclick="removeViewing('+id+','+i+')" aria-label="Remove this viewing" title="Remove this viewing">✕</button></div>').join('')+'</div></div>':'';
   if(f.rt>0)facts.push(['Runtime',esc(fmtRuntime(f.rt))]);
   facts.push(['TMDB score','<span id="sfCrowd">–</span>']);
   const cast=(f.a||[]).slice(0,8);
+  // In the diary, cast and director link through to their People pages
+  const castChip=a=>x?'<button class="chip" data-pn="'+esc(a)+'" data-pr="actor" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+esc(a)+'</button>':'<span class="chip">'+esc(a)+'</span>';
+  const dirBtn=(x&&f.d&&f.d!=='Unknown')?'<div><div class="sf-k" style="margin-bottom:.5rem">Director</div><div class="cast"><button class="chip" data-pn="'+esc(f.d.trim())+'" data-pr="director" onclick="openPerson(this.dataset.pn,this.dataset.pr)">'+esc(f.d)+'</button></div></div>':'';
   const actions=[];
   if(x){
     actions.push('<a class="btn sm" href="'+esc(lbLink)+'" target="_blank" rel="noopener">Letterboxd ↗</a>');
-    actions.push('<button class="btn sm" onclick="openModal('+id+',\'again\')">Log a rewatch</button>');
+    actions.push('<button class="btn sm primary" onclick="openModal('+id+',\'again\')">+ Watched it again</button>');
     actions.push('<button class="btn sm ghost" onclick="openModal('+id+')">Edit entry</button>');
   }else{
     actions.push('<button class="btn sm primary" onclick="openModal('+id+')">Mark as watched</button>');
@@ -4074,7 +4370,8 @@ async function openFilm(id){
         +(!x?'<div id="sheetStream"></div>':'')
         +again
         +'<div class="sheet-facts">'+facts.map(p=>'<div><div class="sf-k">'+p[0]+'</div><div class="sf-v num">'+p[1]+'</div></div>').join('')+'</div>'
-        +(cast.length?'<div><div class="sf-k" style="margin-bottom:.5rem">Cast</div><div class="cast">'+cast.map(a=>'<span class="chip">'+esc(a)+'</span>').join('')+'</div></div>':'')
+        +(cast.length?'<div><div class="sf-k" style="margin-bottom:.5rem">Cast</div><div class="cast">'+cast.map(castChip).join('')+'</div></div>':'')
+        +dirBtn
         +'<div class="sheet-actions">'+actions.join('')+'</div>'
       +'</div>'
     +'</div>';
@@ -4089,7 +4386,7 @@ async function openFilm(id){
         :'<span class="stream-none">Not on a streaming service right now</span>');
     });
   }
-  ov.dataset.fid=id;
+  ov.dataset.fid=id;ov.dataset.person='';
   const m=await fetchMeta(f);
   if(m&&mSheetId()===id){
     lsSet('jwl3_meta',_meta);
@@ -4143,7 +4440,7 @@ function renderHome(){
   const lbLink=(top.lb&&top.lb.link)||lbUrl(f.t);
   hero.innerHTML=
     '<div class="hero-head">'
-      +'<div class="hero-kicker"><span class="kicker">Latest watch</span><span class="chip">'+esc(fmtDate(top.last.d))+'</span><span class="chip amber">#'+top.rank+' of '+D.length+' all-time</span>'+tagChipsHTML({rw:top.rw||top.last.again,tara:top.last.tara,th:top.last.th})+'</div>'
+      +'<div class="hero-kicker"><span class="kicker">Latest watch</span><span class="chip">'+esc(fmtDate(top.last.d))+'</span><span class="chip amber">#'+top.rank+' of '+D.length+' all-time</span>'+tagChipsHTML({rw:top.rw||top.last.again,tara:top.last.tara,th:top.last.th})+(top.n>1?'<span class="chip teal">Watch #'+top.n+'</span>':'')+'</div>'
       +'<h1 class="hero-title">'+esc(f.t)+'</h1>'
       +'<div class="hero-meta">'+meta.map(m=>'<span>'+esc(m)+'</span>').join('<span class="dot" aria-hidden="true"></span>')+'</div>'
       +(top.rating?'<div class="hero-rating">'+starsHTML(top.rating)+'<span class="num" style="color:var(--ink-2)">'+fmtRating(top.rating)+' / 5</span></div>':'')
@@ -4208,9 +4505,10 @@ function renderHome(){
   document.getElementById('topScope').innerHTML='<button class="'+(_topScope==='all'?'active':'')+'" onclick="setTopScope(\'all\')">All-time</button>'
     +tYears.map(y=>'<button class="'+(_topScope===y?'active':'')+'" onclick="setTopScope('+y+')">'+y+'</button>').join('');
   document.getElementById('topKicker').textContent=_topScope==='all'?'All-time':'First watches of '+_topScope;
-  document.getElementById('top10').innerHTML=best.map((x,i)=>'<button class="t10" onclick="openFilm('+x.id+')"><span class="t10-n" aria-hidden="true">'+(i+1)+'</span>'+posterHTML(x.f,'w342',tagIcons(x.w))+'<span class="t10-text"><span class="pc-title">'+esc(x.f.t)+'</span><span class="pc-meta"><span>'+esc(x.f.y||'')+'</span>'+(x.rating?starsHTML(x.rating):'')+'</span></span></button>').join('');
+  document.getElementById('top10').innerHTML=best.map((x,i)=>'<button class="t10" onclick="openFilm('+x.id+')"><span class="t10-n" aria-hidden="true">'+(i+1)+'</span>'+posterHTML(x.f,'w342',countBadge(x.w)+tagIcons(x.w))+'<span class="t10-text"><span class="pc-title">'+esc(x.f.t)+'</span><span class="pc-meta"><span>'+esc(x.f.y||'')+'</span>'+(x.rating?starsHTML(x.rating):'')+'</span></span></button>').join('');
 
   renderFacts();
+  try{renderPeopleTeasers();}catch(e){console.warn('people teaser failed',e);}
   hydratePosters();
 }
 // Older call sites still ask for the "recently watched" strip — that is the home page now.
@@ -4340,6 +4638,9 @@ function buildFacts(D){
     if(trips.length){const n=daysAgo(trips[0].d),ty=trips.filter(t=>t.d.startsWith(String(yr))).length;
       facts.push({k:'Last time out',h:'My last trip to a theater was '+b(trips[0].x.f.t)+', '+ago(n)+'. That makes '+b(plural(ty,'trip'))+' in '+yr+'.'});}
   }
+  const reps=D.filter(x=>x.n>1).sort((a,b2)=>b2.n-a.n||a.rank-b2.rank);
+  if(reps.length){const extra=reps.reduce((s,x)=>s+x.n-1,0);
+    facts.push({k:'On repeat',h:'I\'ve watched '+b(reps[0].f.t)+' '+b(reps[0].n+' times')+' since the diary began'+(reps.length>1?', the most of anything. '+b(plural(reps.length,'film'))+' have had more than one viewing, '+plural(extra,'repeat watch','repeat watches')+' in all.':'. It\'s the only film I\'ve gone back to so far.')});}
   const rws=D.filter(x=>x.rw).sort((a,b2)=>a.rank-b2.rank);
   if(rws.length){const top=t10.filter(x=>x.rw).length;
     facts.push({k:'Old favorites',h:b(plural(rws.length,'rewatch','rewatches'))+' in the diary so far, led by '+b(rws[0].f.t)+' at #'+rws[0].rank+'. '
@@ -4354,14 +4655,20 @@ function dailyPick(arr,n){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}
   return a.slice(0,n);
 }
+let _factsOpen=false;
+function toggleFacts(){_factsOpen=!_factsOpen;renderFacts();}
 function renderFacts(){
   const facts=buildFacts(diary());
   const cell=f=>'<div class="fact"><div class="fact-k">'+esc(f.k)+'</div><div class="fact-t">'+f.h+'</div></div>';
   const home=document.getElementById('factsGrid'),strip=document.getElementById('factsStrip');
   if(strip)strip.style.display=facts.length?'':'none';
-  if(home)home.innerHTML=dailyPick(facts,6).map(cell).join('');
+  if(home)home.innerHTML=dailyPick(facts,3).map(cell).join('');
   const all=document.getElementById('factsAll');
-  if(all)all.innerHTML=facts.map(cell).join('');
+  if(all)all.innerHTML=(_factsOpen?facts:facts.slice(0,6)).map(cell).join('');
+  const more=document.getElementById('factsMore');
+  if(more){more.style.display=facts.length>6?'':'none';more.textContent=_factsOpen?'Show fewer':'Show all '+facts.length+' facts';}
+  const tsec=document.getElementById('ins-trivia');
+  if(tsec)tsec.style.display=facts.length?'':'none';
 }
 
 // ══════════ MOVIES: poster grids + view toggle ══════════
@@ -4374,13 +4681,13 @@ function setView(v){
 }
 function gridSort(v){
   curSort=v;
-  sortDir[v]=(v==='date'||v==='year'||v==='runtime'||v==='rating')?'desc':'asc';
+  sortDir[v]=(v==='date'||v==='year'||v==='runtime'||v==='rating'||v==='views')?'desc':'asc';
   renderTable();
 }
 function renderDiaryGrid(list){
   const el=document.getElementById('diaryGrid');if(!el)return;
   const D=diary(),byId={};D.forEach(x=>{byId[x.id]=x;});
-  const sub=x=>curSort==='date'?fmtDate(x.d).replace(/, \d{4}$/,''):(curSort==='runtime'?fmtRuntime(x.f.rt):(x.f.y||''));
+  const sub=x=>curSort==='date'?fmtDate(x.d).replace(/, \d{4}$/,''):(curSort==='runtime'?fmtRuntime(x.f.rt):(curSort==='views'?plural(x.n,'watch','watches'):(x.f.y||'')));
   const showV=(document.getElementById('dbShow')||{}).value||'';
   const yearView=/^y\d{4}$/.test(showV);
   el.innerHTML=list.map(w=>byId[w.id]).filter(Boolean).map(x=>cardHTML(x,{badge:true,sub:sub(x),rank:yearView?x.yrank:null})).join('');
@@ -4634,6 +4941,20 @@ function _bestStrip(stripEl,sectionEl,items){
   hydratePosters();
 }
 
+function _top3Strip(stripEl,sectionEl,groups){
+  if(!stripEl)return;
+  if(!groups.length){if(sectionEl)sectionEl.style.display='none';return;}
+  if(sectionEl)sectionEl.style.display='';
+  const pos={};W.slice().sort((a,b)=>a.rank-b.rank).forEach((w,i)=>{pos[w.id]=i+1;});
+  stripEl.innerHTML=groups.map(g=>'<div class="t3-group"><div class="t3-label">'+esc(g.label)+'<small>'+plural(g.n,'film')+'</small></div><div class="t3-row">'
+    +g.ids.map((id,i)=>{const f=film(id);if(!f)return '';
+      return '<button class="bom-card" onclick="openFilm('+f.id+')">'+posterHTML(f,'w342','<span class="badge'+(i===0?' top':'')+'">'+(i+1)+'</span>')
+        +'<span class="bom-title">'+esc(f.t)+'</span>'
+        +'<span class="bom-meta"><span>'+esc(f.y||'')+'</span><span class="bom-rank">'+(pos[f.id]?'#'+pos[f.id]:'')+'</span></span></button>';}).join('')
+    +'</div></div>').join('');
+  hydratePosters();
+}
+
 // ══════════ YEAR IN REVIEW ══════════
 let _yirYear=null;
 function setYirYear(y){_yirYear=y;renderYIR();}
@@ -4650,7 +4971,9 @@ function renderYIR(){
   const mins=L.reduce((s,x)=>s+(x.f.rt>0?x.f.rt:0),0);
   const rated=L.filter(x=>x.rating>0);
   // "Best of the year" is first watches only; rewatches still count toward totals
-  const firsts=L.filter(x=>!x.rw),nRw=L.length-firsts.length;
+  const firsts=L.filter(x=>!x.rw);
+  const nAgain=diary().reduce((s,x)=>s+(x.w.v||[]).filter(v=>v&&v.d&&+v.d.slice(0,4)===Y).length,0);
+  const nRw=L.length-firsts.length+nAgain;
   const byRank=firsts.slice().sort((a,b)=>a.rank-b.rank);
   const tagged=L.filter(x=>x.w.tg),nTara=tagged.filter(x=>x.w.tara).length,nTh=tagged.filter(x=>x.w.th).length;
   const count=(keyFn)=>{const m={};L.forEach(x=>{const k=keyFn(x);if(k)m[k]=(m[k]||0)+1;});return m;};
@@ -4677,12 +5000,12 @@ function renderYIR(){
     worst&&worst.rating<=3?yc('Biggest letdown',esc(worst.f.t),fmtRating(worst.rating)+'★'):'',
     tagged.length?yc('With Tara',plural(nTara,'film'),(nTara?'Avg. rank #'+Math.round(avg(tagged.filter(x=>x.w.tara).map(x=>x.rank)))+' · ':'')+Math.round(nTara/tagged.length*100)+'% of '+plural(tagged.length,'tagged film')):'',
     tagged.length?yc('In a theater',plural(nTh,'film'),(nTh?'Avg. rank #'+Math.round(avg(tagged.filter(x=>x.w.th).map(x=>x.rank)))+' · ':'')+Math.round(nTh/tagged.length*100)+'% of '+plural(tagged.length,'tagged film')):'',
-    nRw?yc('Rewatches',String(nRw),'Old favorites revisited, left out of the top five'):''
+    nRw?yc('Rewatches',String(nRw),nAgain?'Old favorites and repeat viewings, left out of the top five':'Old favorites revisited, left out of the top five'):''
   ].filter(Boolean);
   host.innerHTML='<div class="yir">'
     +'<div class="yir-top"><div><div class="yir-year">'+Y+'</div>'
       +'<p class="yir-lede"><b>'+plural(L.length,'film')+'</b> and <b>'+Math.round(mins/60)+' hours</b> in front of a screen'+(isNow?' so far.':'.')+(byRank[0]?' The one to beat: <b>'+esc(byRank[0].f.t)+'</b>.':'')+'</p></div>'
-      +'<div><div class="card-h">Top five of '+Y+(nRw?'<small>First watches</small>':'')+'</div><div class="yir-top5">'+byRank.slice(0,5).map(x=>cardHTML(x,{sub:'#'+x.rank})).join('')+'</div></div></div>'
+      +'<div><div class="card-h">Top five of '+Y+((L.length-firsts.length)?'<small>First watches</small>':'')+'</div><div class="yir-top5">'+byRank.slice(0,5).map(x=>cardHTML(x,{sub:'#'+x.rank})).join('')+'</div></div></div>'
     +'<div class="yir-months"><div class="card-h">Films per month<small>'+(busiest&&busiest[1]?'Peak: '+MONTHS[busiest[0]]:'')+'</small></div>'
       +'<div class="cols">'+perMonth.map((a,i)=>'<div class="col'+(a.length&&a.length===maxM?' best':'')+(a.length?'':' zero')+'" data-tip="'+tipList(MONTHS[i]+' '+Y,plural(a.length,'film'),a.slice().sort((p,q)=>p.rank-q.rank).map(x=>x.f))+'">'
         +'<span class="col-v">'+(a.length||'')+'</span><span class="col-bar" style="height:'+(a.length?Math.max(4,Math.round(a.length/maxM*100)):1)+'%"></span><span class="col-l">'+MONTHS[i].slice(0,3)+'</span></div>').join('')+'</div></div>'
@@ -4737,21 +5060,8 @@ function renderTaste(){
         +'<div class="hbar-meta" style="width:84px"><div class="hbar-avg"'+(best?' style="color:var(--amber);font-weight:600"':'')+'>'+(b.avgR!=null?fmtRating(b.avgR)+'★':'–')+'</div></div></div>';}).join('')
     +'</div><div class="hbar-legend"><div class="hbar-legend-item"><div class="hbar-legend-swatch" style="background:var(--amber)"></div>Highest-rated length</div><div class="hbar-legend-item"><div class="hbar-legend-swatch" style="background:var(--teal)"></div>Everything else</div></div></div>';
 
-  // Favorite people
-  const people=(keyFn,min,limit)=>{const m={};D.forEach(x=>keyFn(x).forEach(n=>{if(n)(m[n]=m[n]||[]).push(x);}));
-    return Object.entries(m).filter(e=>e[1].length>=min).sort((a,b)=>b[1].length-a[1].length||avg(a[1].map(x=>x.rank))-avg(b[1].map(x=>x.rank))).slice(0,limit);};
-  const actors=people(x=>filmCast(x.f),2,12),dirs=people(x=>[(x.f.d||'').trim()],2,8);
-  const faceStat=e=>' · Avg. rank #'+(Math.round(avg(e[1].map(x=>x.rank))*10)/10);
-  const person=(e,stat)=>{const r=e[1].filter(x=>x.rating>0);
-    return '<div class="person" data-tip="'+tipList(e[0],plural(e[1].length,'film'),e[1].slice().sort((p,q)=>p.rank-q.rank).map(x=>x.f))+'">'+avatarHTML(e[0])
-      +'<div class="person-n">'+esc(e[0])+'</div><div class="person-s">'+plural(e[1].length,'film')+(stat?stat(e):(r.length?' · '+fmtRating(avg(r.map(x=>x.rating)))+'★':''))+'</div></div>';};
-  const faces='<div class="grid-2">'
-    +'<div class="card"><div class="card-h">Favorite faces<small>Most films, then best avg. rank</small></div>'+(actors.length?'<div class="people">'+actors.map(e=>person(e,faceStat)).join('')+'</div>':'<p class="sec-sub">No actor has appeared twice yet.</p>')+'</div>'
-    +'<div class="card"><div class="card-h">Go-to directors<small>Two or more films</small></div>'+(dirs.length?'<div class="people">'+dirs.map(e=>person(e)).join('')+'</div>':'<p class="sec-sub">No director has appeared twice yet.</p>')+'</div></div>';
-
-  host.innerHTML=typeLine+'<div class="grid-2">'+crowd+runtime+'</div>'+faces;
+  host.innerHTML=typeLine+'<div class="grid-2">'+crowd+runtime+'</div>';
   hydratePosters();
-  ensurePeople(actors.concat(dirs).map(e=>e[0]));
   backfillMeta();
 }
 
