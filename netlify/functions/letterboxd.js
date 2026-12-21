@@ -188,6 +188,8 @@ exports.handler = async function(event) {
   }
 
   // RSS entries first (diary order), then everything remembered/curated.
-  const results = rssResults.concat(Object.values(merged).filter(e => !rssKeys.has(entryKey(e))));
+  // Letterboxd prepends a spoiler banner to some reviews; it isn't part of the review.
+  const clean = e => (e && e.review ? { ...e, review: e.review.replace(/^\s*This review may contain spoilers\.?\s*(I can handle the truth\.?\s*)?/i, '') } : e);
+  const results = rssResults.concat(Object.values(merged).filter(e => !rssKeys.has(entryKey(e)))).map(clean);
   return { statusCode: 200, headers: CORS, body: JSON.stringify(results) };
 };
