@@ -129,6 +129,34 @@ exports.handler = async function(event) {
     if (typeof archive !== 'object' || Array.isArray(archive)) archive = {};
   } catch (e) { store = null; archive = {}; }
 
+  // Crowd scores: Letterboxd's average rating for up to 20 film slugs, cached
+  // for 30 days in the same store. The site has a baseline for older films and
+  // only asks for ones logged since, so this stays small.
+  if (event.queryStringParameters && event.queryStringParameters.src === 'crowd') {
+    const slugs = String(event.queryStringParameters.slugs || '').split(',')
+      .map(x => x.trim().toLowerCase()).filter(x => /^[a-z0-9-]{1,120}$/.test(x)).slice(0, 20);
+    let cache = {};
+    try { if (store) cache = (await store.get('crowd', { type: 'json' })) || {}; } catch (e) { cache = {}; }
+    const now = Date.now(), out = {};
+    let changed = false;
+    await Promise.all(slugs.map(async s => {
+      const c = cache[s];
+      if (c && c.v > 0 && now - (c.ts || 0) < 30 * 864e5) { out[s] = c; return; }
+      try {
+        const r = await fetch('https://letterboxd.com/film/' + s + '/', {
+          headers: { 'User-Agent': LB_UA, 'Accept-Language': 'en-US,en;q=0.9', 'Referer': 'https://letterboxd.com/' },
+          signal: AbortSignal.timeout(5000)
+        });
+        if (!r.ok) return;
+        const html = await r.text();
+        const v = html.match(/"ratingValue"\s*:\s*([\d.]+)/), n = html.match(/"ratingCount"\s*:\s*(\d+)/);
+        if (v) { out[s] = cache[s] = { v: +v[1], n: n ? +n[1] : 0, ts: now }; changed = true; }
+      } catch (e) {}
+    }));
+    if (changed && store) { try { await store.setJSON('crowd', cache); } catch (e) {} }
+    return { statusCode: 200, headers: CORS, body: JSON.stringify(out) };
+  }
+
   // Maintenance/inspection route
   if (event.queryStringParameters && event.queryStringParameters.src === 'archive') {
     return { statusCode: 200, headers: CORS, body: JSON.stringify(Object.values(archive)) };

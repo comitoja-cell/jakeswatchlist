@@ -834,6 +834,55 @@ button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);co
   .t3-strip{grid-template-columns:1fr}
   .psheet-films{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ═════════ ME VS. THE CROWD ═════════ */
+.cw-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;margin-bottom:clamp(1.6rem,4vw,2.4rem)}
+.cw-line{color:var(--ink-2);font-size:.92rem;line-height:1.55;margin-top:1.2rem}
+.cw-line b{color:var(--ink);font-weight:600}
+.cw-stats{display:grid;grid-template-rows:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.cw-stat{background:var(--bg-2);padding:1rem 1.25rem;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:1rem;align-items:center}
+.cw-stat-n{grid-row:1/3;font-family:var(--f-cond);font-weight:700;font-size:2.4rem;line-height:1;color:var(--ink);min-width:2.4ch}
+.cw-stat-n.up{color:var(--amber)}.cw-stat-n.dn{color:var(--teal)}
+.cw-stat-l{font-family:var(--f-cond);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.cw-stat-s{font-size:.8rem;color:var(--ink-3)}
+.cw-bar-row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.cw-head,.cw-row{display:grid;grid-template-columns:3.2rem 40px minmax(0,1.3fr) minmax(120px,1fr) 4.2rem;gap:.9rem;align-items:center}
+.cw-head{grid-template-columns:calc(3.2rem + 40px + .9rem) minmax(0,1.3fr) minmax(120px,1fr) 4.2rem;padding:.4rem 1.25rem;font-family:var(--f-cond);font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.cw-head>span:first-child{grid-column:1/3}
+.cw-head>span:last-child{text-align:right}
+.cw-head-bar{display:flex;justify-content:space-between}
+.cw-list{padding:.3rem 1.25rem}
+.cw-row{width:100%;padding:.6rem 0;border-bottom:1px solid var(--line);text-align:left;color:inherit}
+.cw-row:last-child{border-bottom:0}
+.cw-row:hover .cw-t{color:var(--amber)}
+.cw-row .poster{border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.cw-rank{font-family:var(--f-cond);font-weight:700;font-size:.95rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cw-main{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.cw-t{font-weight:600;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s}
+.cw-y{font-weight:400;color:var(--ink-3);font-size:.85rem}
+.cw-s{font-size:.8rem;color:var(--ink-3)}
+.cw-s b{color:var(--ink-2);font-weight:600}
+.cw-src{margin-left:.4rem;padding:.05rem .4rem;border-radius:999px;border:1px solid var(--line-2);font-size:.68rem;letter-spacing:.04em}
+.cw-bar{position:relative;height:10px;border-radius:999px;background:var(--bg-3)}
+.cw-bar::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line-2)}
+.cw-fill{position:absolute;top:0;bottom:0;border-radius:999px;min-width:3px}
+.cw-fill.up{background:var(--amber)}.cw-fill.dn{background:var(--teal)}.cw-fill.eq{background:var(--ink-3)}
+.cw-d{text-align:right;font-family:var(--f-cond);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.cw-d.up{color:var(--amber)}.cw-d.dn{color:var(--teal)}.cw-d.eq{color:var(--ink-3)}
+.cw-foot{margin-top:.9rem;font-size:.82rem;color:var(--ink-3)}
+@media (max-width:860px){.cw-top{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .cw-head{display:none}
+  .cw-list{padding:.2rem .9rem}
+  .cw-row{grid-template-columns:36px minmax(0,1fr) 3.4rem;grid-template-areas:"p m d" "p b b";row-gap:.45rem;column-gap:.75rem}
+  .cw-rank{display:none}
+  .cw-row .poster{grid-area:p;align-self:start}
+  .cw-main{grid-area:m}.cw-bar{grid-area:b}.cw-d{grid-area:d}
+  .cw-n{display:none}
+  .cw-bar-row .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  .cw-bar-row .seg button{padding:.3rem .2rem;font-size:.72rem;letter-spacing:.06em;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .cw-bar-row .seg button .n{margin-left:0}
+}
 </style></head>
 <body>
 
@@ -845,6 +894,7 @@ button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);co
       <button class="nav-tab" data-page="database" onclick="showPage('database')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Movies</button>
       <button class="nav-tab" data-page="rankings" onclick="showPage('rankings')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Rank</button>
       <button class="nav-tab" data-page="people" onclick="showPage('people')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></svg>People</button>
+      <button class="nav-tab" data-page="crowd" onclick="showPage('crowd')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4 8h6M14 16h6"/><path d="M4 8l-1.5 4a2.5 2.5 0 0 0 5 0L6 8M18 16l-1.5-4M18 16l1.5-4"/></svg>Crowd</button>
       <button class="nav-tab" data-page="stats" onclick="showPage('stats')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
     </nav>
     <div class="header-actions">
@@ -1023,6 +1073,17 @@ button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);co
       <p class="sec-sub" id="pplSub"></p>
     </div>
     <div id="pplBody"></div>
+  </div>
+</main>
+
+<!-- ═════════ ME VS. THE CROWD ═════════ -->
+<main id="page-crowd" class="page">
+  <div class="wrap page-inner">
+    <div class="page-head">
+      <h1 class="page-title">Me vs. the <em>crowd</em></h1>
+      <p class="sec-sub" id="cwSub"></p>
+    </div>
+    <div id="cwBody"></div>
   </div>
 </main>
 
@@ -3788,6 +3849,124 @@ function _lbClick(e){
 }
 
 
+// ══════════ ME VS. THE CROWD ══════════
+// My star rating against the Letterboxd average for every rated film.
+// LB_CROWD is a baseline collected from Letterboxd film pages; films logged
+// later are looked up through the letterboxd function (?src=crowd) and cached.
+// If Letterboxd can't be reached for a film, its TMDB audience score stands in
+// and the row says so.
+const LB_CROWD_ASOF='Dec 20, 2026';
+const LB_CROWD={"2001-a-space-odyssey":{"v":4.22,"n":1689410},"28-days-later":{"v":3.73,"n":1553977},"a-fish-called-wanda":{"v":3.74,"n":152087},"a-ghost-story-2017":{"v":3.76,"n":361455},"airplane":{"v":3.82,"n":660771},"aladdin":{"v":3.91,"n":1234558},"alice-in-wonderland-2010":{"v":3.41,"n":1617540},"alien":{"v":4.24,"n":2118074},"almost-famous":{"v":4.09,"n":877688},"amelie":{"v":4.2,"n":1530282},"animal-house":{"v":3.45,"n":122791},"anora":{"v":3.76,"n":2729438},"ant-man-and-the-wasp-quantumania":{"v":2.12,"n":1157067},"argo":{"v":3.76,"n":563452},"august-osage-county":{"v":3.56,"n":69967},"baby-mama":{"v":2.83,"n":75463},"backrooms-2026":{"v":3.29,"n":3680514},"before-sunrise":{"v":4.29,"n":1704780},"before-sunset":{"v":4.31,"n":1027438},"being-john-malkovich":{"v":4.07,"n":578515},"best-in-show":{"v":3.82,"n":200889},"blue-jasmine":{"v":3.69,"n":183905},"blue-moon-2025":{"v":3.57,"n":194449},"bohemian-rhapsody":{"v":3.55,"n":2017450},"boogie-nights":{"v":4.2,"n":764516},"boyhood":{"v":3.83,"n":678910},"bugonia":{"v":3.83,"n":2228534},"bullets-over-broadway":{"v":3.74,"n":33653},"capote":{"v":3.7,"n":121454},"carrie-1976":{"v":3.84,"n":1109150},"catch-me-if-you-can-2002":{"v":4.06,"n":2842561},"coraline":{"v":4.2,"n":3531514},"crimson-peak":{"v":3.51,"n":484959},"dazed-and-confused":{"v":3.89,"n":665189},"donnie-brasco":{"v":3.84,"n":337411},"drop-dead-gorgeous":{"v":3.88,"n":232930},"elf":{"v":3.45,"n":1229817},"et-the-extra-terrestrial":{"v":3.85,"n":1446060},"eternal-sunshine-of-the-spotless-mind":{"v":4.24,"n":4006043},"fargo":{"v":4.12,"n":1562421},"fast-times-at-ridgemont-high":{"v":3.47,"n":196493},"four-weddings-and-a-funeral":{"v":3.33,"n":386017},"frankenstein-2025":{"v":3.83,"n":2890075},"friday-the-13th":{"v":2.97,"n":667855},"gosford-park":{"v":3.65,"n":109100},"gremlins":{"v":3.64,"n":749148},"hamnet":{"v":4.2,"n":1840336},"heretic-2024":{"v":3.34,"n":1480315},"hitch-2005":{"v":3.18,"n":338621},"hokum":{"v":3.25,"n":692644},"home-alone":{"v":3.87,"n":3310630},"home-alone-2-lost-in-new-york":{"v":3.63,"n":1380821},"hoppers":{"v":3.67,"n":1045047},"if-i-had-legs-id-kick-you":{"v":3.65,"n":429374},"im-thinking-of-ending-things":{"v":3.45,"n":556540},"in-the-mood-for-love":{"v":4.37,"n":1151974},"inglourious-basterds":{"v":4.37,"n":4167758},"kramer-vs-kramer":{"v":4.1,"n":220849},"leaving-las-vegas":{"v":3.74,"n":116440},"legally-blonde":{"v":3.84,"n":2082457},"little-miss-sunshine":{"v":4.22,"n":2643715},"little-shop-of-horrors":{"v":3.91,"n":330491},"love-actually":{"v":3.52,"n":1422441},"mamma-mia":{"v":3.87,"n":2503857},"marty-supreme":{"v":4,"n":3322466},"misery":{"v":4,"n":727674},"mission-impossible":{"v":3.64,"n":885771},"moonstruck":{"v":3.79,"n":312440},"mr-mrs-smith-2005":{"v":3.37,"n":1685450},"musica":{"v":3.09,"n":45707},"notting-hill":{"v":3.69,"n":1679564},"now-you-see-me":{"v":3.49,"n":1518289},"obsession-2025":{"v":4.04,"n":5852234},"one-battle-after-another":{"v":4.11,"n":2979000},"palm-springs-2020":{"v":3.76,"n":947947},"party-girl-1995":{"v":3.7,"n":125929},"pearl-2022":{"v":3.7,"n":2269759},"pocahontas":{"v":3.31,"n":581407},"pretty-woman":{"v":3.73,"n":1432456},"pride-prejudice":{"v":4.15,"n":2457777},"project-hail-mary":{"v":4.31,"n":4990857},"raiders-of-the-lost-ark":{"v":4.16,"n":1424913},"scott-pilgrim-vs-the-world":{"v":3.89,"n":2820213},"send-help":{"v":3.29,"n":1216586},"shutter-island":{"v":4.21,"n":4041859},"sinners-2025":{"v":4.1,"n":5210388},"sleeping-with-the-enemy":{"v":3.13,"n":79280},"spy":{"v":3.23,"n":281505},"steel-magnolias":{"v":3.87,"n":162292},"stranger-than-fiction-2006":{"v":3.67,"n":200778},"superstar":{"v":2.92,"n":32298},"the-banshees-of-inisherin":{"v":4.12,"n":1275477},"the-birdcage":{"v":3.94,"n":326942},"the-black-phone":{"v":3.34,"n":1728920},"the-boss-2016":{"v":2.54,"n":44117},"the-drama":{"v":3.62,"n":3242175},"the-end-of-oak-street":{"v":2.92,"n":920064},"the-girl-with-the-dragon-tattoo-2011":{"v":3.91,"n":725284},"the-goonies":{"v":3.83,"n":766982},"the-holdovers":{"v":4.27,"n":1734102},"the-holiday":{"v":3.65,"n":1223764},"the-invite-2026":{"v":3.9,"n":1385359},"the-lord-of-the-rings-the-fellowship-of-the-ring":{"v":4.39,"n":3488079},"the-mummy-1999":{"v":3.62,"n":804523},"the-nice-guys":{"v":3.83,"n":1419545},"the-odyssey-2026":{"v":4.32,"n":5099380},"the-others":{"v":3.8,"n":689715},"the-perks-of-being-a-wallflower":{"v":4.05,"n":3883403},"the-princess-diaries":{"v":3.72,"n":1515151},"the-roses-2025":{"v":3.41,"n":454111},"the-royal-tenenbaums":{"v":4.11,"n":1132280},"the-sheep-detectives":{"v":3.77,"n":1179081},"the-squid-and-the-whale":{"v":3.7,"n":155954},"the-strangers":{"v":2.93,"n":367282},"the-talented-mr-ripley":{"v":3.88,"n":719171},"the-witches-of-eastwick":{"v":3.32,"n":147265},"to-die-for":{"v":3.64,"n":155472},"tootsie":{"v":3.76,"n":141688},"toy-story":{"v":4.11,"n":2886547},"toy-story-2":{"v":3.94,"n":1895011},"toy-story-3":{"v":4.06,"n":2008078},"x-2022":{"v":3.39,"n":1861453},"you-can-see-everything":{"v":4.57,"n":1628055}};
+let _crowdLive=lsGet('jwl3_crowd',{});
+let _crowdFetched=false;
+let _cwFilter='all',_cwSort='gap',_cwQ='';
+const CW_AGREE=0.25;
+function lbSlugOf(f){
+  const r=findLbReview(f.t,f.y);
+  const m=r&&r.link&&r.link.match(/\/film\/([^/]+)\//);
+  return m?m[1]:lbSlug(f.t);
+}
+function crowdOf(f){
+  const s=lbSlugOf(f),live=_crowdLive[s],base=LB_CROWD[s];
+  const lb=live&&live.v>0?live:base;
+  if(lb&&lb.v>0)return {v:lb.v,n:lb.n||0,src:'lb',slug:s};
+  const m=metaOf(f);
+  if(m&&m.v>0&&m.n>=50)return {v:m.v/2,n:m.n,src:'tmdb',slug:s};
+  return null;
+}
+function crowdRows(){
+  return diary().filter(x=>x.rating>0).map(x=>{const c=crowdOf(x.f);return c?{x,c,diff:x.rating-c.v}:null;}).filter(Boolean);
+}
+// Look up Letterboxd averages for films the baseline doesn't cover yet.
+async function refreshCrowd(){
+  if(_crowdFetched)return;_crowdFetched=true;
+  const now=Date.now();
+  const need=[...new Set(diary().filter(x=>x.rating>0).map(x=>lbSlugOf(x.f)))]
+    .filter(s=>s&&!LB_CROWD[s]&&!(_crowdLive[s]&&now-(_crowdLive[s].ts||0)<30*864e5)).slice(0,20);
+  if(!need.length)return;
+  try{
+    const r=await fetch(API_BASE+'/.netlify/functions/letterboxd?src=crowd&slugs='+encodeURIComponent(need.join(',')));
+    if(!r.ok)return;
+    const d=await r.json();let got=0;
+    Object.keys(d||{}).forEach(s=>{const e=d[s];if(e&&e.v>0){_crowdLive[s]={v:+e.v,n:+e.n||0,ts:now};got++;}});
+    if(got){lsSet('jwl3_crowd',_crowdLive);if(document.getElementById('page-crowd')?.classList.contains('active'))renderCrowd();}
+  }catch(e){}
+}
+function fmtDiff(d){return (d>0.005?'+':d<-0.005?'−':'±')+Math.abs(d).toFixed(1);}
+function fmtCount(n){return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);}
+function setCw(k,v){if(k==='f')_cwFilter=v;else if(k==='s')_cwSort=v;renderCrowd();}
+function cwSearch(v){_cwQ=String(v||'').trim().toLowerCase();_cwList();}
+function _cwBucket(r){return r.diff>CW_AGREE?'more':r.diff<-CW_AGREE?'less':'agree';}
+function _cwList(rows){
+  const el=document.getElementById('cwList');if(!el)return;
+  rows=rows||crowdRows();
+  let L=rows.filter(r=>_cwFilter==='all'||_cwBucket(r)===_cwFilter);
+  if(_cwQ)L=L.filter(r=>r.x.f.t.toLowerCase().includes(_cwQ));
+  const by={
+    gap:(a,b)=>Math.abs(b.diff)-Math.abs(a.diff),
+    more:(a,b)=>b.diff-a.diff,
+    less:(a,b)=>a.diff-b.diff,
+    rank:(a,b)=>a.x.rank-b.x.rank,
+    crowd:(a,b)=>b.c.v-a.c.v,
+    title:(a,b)=>a.x.f.t.localeCompare(b.x.f.t)
+  };
+  L.sort((a,b)=>(by[_cwSort]||by.gap)(a,b)||a.x.rank-b.x.rank);
+  const max=Math.max(2,...rows.map(r=>Math.abs(r.diff)));
+  el.innerHTML=L.length?L.map(r=>{
+    const w=Math.min(50,Math.abs(r.diff)/max*50),up=r.diff>=0,b=_cwBucket(r);
+    return '<button class="cw-row" onclick="openFilm('+r.x.id+')">'
+      +'<span class="cw-rank">#'+r.x.rank+'</span>'
+      +posterHTML(r.x.f,'w92')
+      +'<span class="cw-main"><span class="cw-t">'+esc(r.x.f.t)+' <span class="cw-y">'+esc(r.x.f.y||'')+'</span></span>'
+        +'<span class="cw-s">Me <b>'+fmtRating(r.x.rating)+'★</b> · '+(r.c.src==='lb'?'Letterboxd':'TMDB')+' <b>'+r.c.v.toFixed(2)+'★</b>'
+        +(r.c.n?'<span class="cw-n"> · '+fmtCount(r.c.n)+' ratings</span>':'')+(r.c.src==='tmdb'?'<span class="cw-src">TMDB stand-in</span>':'')+'</span></span>'
+      +'<span class="cw-bar" aria-hidden="true"><span class="cw-fill '+(b==='agree'?'eq':up?'up':'dn')+'" style="'+(up?'left:50%':'right:50%')+';width:'+w+'%"></span></span>'
+      +'<span class="cw-d '+(b==='agree'?'eq':up?'up':'dn')+'">'+fmtDiff(r.diff)+'</span></button>';
+  }).join(''):'<p class="sec-sub" style="padding:1rem 0">'+(_cwQ?'No film matches that search.':'Nothing here yet.')+'</p>';
+  const cnt=document.getElementById('cwCount');
+  if(cnt)cnt.textContent=plural(L.length,'film');
+  hydratePosters();
+}
+function renderCrowd(){
+  const host=document.getElementById('cwBody');if(!host)return;
+  refreshCrowd();
+  const rows=crowdRows(),D=diary(),unrated=D.filter(x=>!(x.rating>0)).length,missing=D.filter(x=>x.rating>0).length-rows.length;
+  const sub=document.getElementById('cwSub');
+  if(sub)sub.textContent='My star rating against the Letterboxd average for every film I\'ve rated. Gold means I liked it more than the crowd, teal means I liked it less. Letterboxd averages as of '+LB_CROWD_ASOF+'.';
+  if(rows.length<3){host.innerHTML='<div class="card"><p class="sec-sub">Rate a few films and the comparison will build itself here.</p></div>';return;}
+  const d=avg(rows.map(r=>r.diff));
+  const more=rows.filter(r=>_cwBucket(r)==='more'),less=rows.filter(r=>_cwBucket(r)==='less'),agree=rows.filter(r=>_cwBucket(r)==='agree');
+  const pct=Math.max(4,Math.min(96,50+d/1.5*50));
+  const top=more.slice().sort((a,b)=>b.diff-a.diff)[0],bot=less.slice().sort((a,b)=>a.diff-b.diff)[0];
+  const stat=(n,l,s,cls)=>'<div class="cw-stat"><div class="cw-stat-n'+(cls?' '+cls:'')+'">'+n+'</div><div class="cw-stat-l">'+l+'</div><div class="cw-stat-s">'+s+'</div></div>';
+  const avgOf=L=>L.length?fmtDiff(avg(L.map(r=>r.diff)))+'★ on average':'';
+  host.innerHTML='<div class="cw-top">'
+      +'<div class="card cw-meter-card"><div class="card-h">On average<small>'+plural(rows.length,'film')+'</small></div>'
+        +'<div class="meter" role="img" aria-label="On average I rate films '+Math.abs(d).toFixed(1)+' stars '+(d>=0?'higher':'lower')+' than Letterboxd"><span class="meter-dot" style="left:'+pct+'%" data-l="'+fmtDiff(d)+'★"></span></div>'
+        +'<div class="meter-ends"><span>Tougher than the crowd</span><span>More generous</span></div>'
+        +'<p class="cw-line">I rate films <b>'+Math.abs(d).toFixed(2)+'★ '+(d>=0?'higher':'lower')+'</b> than Letterboxd does.'
+          +(top?' Biggest fan moment: <b>'+esc(top.x.f.t)+'</b> ('+fmtDiff(top.diff)+').':'')+(bot?' Biggest hot take: <b>'+esc(bot.x.f.t)+'</b> ('+fmtDiff(bot.diff)+').':'')+'</p></div>'
+      +'<div class="cw-stats">'
+        +stat(more.length,'Liked it more',avgOf(more),'up')
+        +stat(less.length,'Liked it less',avgOf(less),'dn')
+        +stat(agree.length,'Right with the crowd','Within '+CW_AGREE+'★ either way','')
+      +'</div></div>'
+    +'<div class="cw-bar-row">'
+      +'<div class="seg" role="group" aria-label="Which films">'
+        +[['all','All',rows.length],['more',(innerWidth<640?'More':'Liked more'),more.length],['less',(innerWidth<640?'Less':'Liked less'),less.length],['agree','Agreed',agree.length]]
+          .map(o=>'<button class="'+(_cwFilter===o[0]?'active':'')+'" onclick="setCw(\'f\',\''+o[0]+'\')">'+o[1]+'<span class="n">'+o[2]+'</span></button>').join('')
+      +'</div>'
+      +'<div class="db-search-wrap ppl-find"><input class="db-search" type="search" placeholder="Find a film…" value="'+esc(_cwQ)+'" oninput="cwSearch(this.value)" aria-label="Find a film"></div></div>'
+    +'<div class="actor-sort-controls"><span class="db-tags-lbl">Sort by</span>'
+      +[['gap','Biggest gap'],['more','Liked more'],['less','Liked less'],['rank','My rank'],['crowd','Crowd score'],['title','Title']]
+        .map(s=>'<button class="db-sort'+(_cwSort===s[0]?' active':'')+'" onclick="setCw(\'s\',\''+s[0]+'\')">'+s[1]+'</button>').join('')
+    +'</div>'
+    +'<div class="cw-head"><span>Film</span><span class="cw-head-bar"><span>Liked less</span><span>Liked more</span></span><span>Gap</span></div>'
+    +'<div class="cw-list card" id="cwList"></div>'
+    +((unrated||missing)?'<p class="cw-foot">'+[unrated?plural(unrated,'film')+' without a star rating '+(unrated===1?'is':'are')+' left out':'',missing?plural(missing,'film')+' without a crowd score yet':''].filter(Boolean).join(' · ')+'.</p>':'');
+  _cwList(rows);
+}
+
 // ══════════ PEOPLE ══════════
 // Actors and directors across the diary. One builder feeds the People page, the
 // Insights and Home teasers and the person sheet, so every count agrees.
@@ -4246,14 +4425,14 @@ function tipList(title,sub,films){
 }
 
 // ══════════ NAV / ROUTING ══════════
-const PAGE_HASH={home:'home',database:'movies',rankings:'rank',people:'people',stats:'insights'};
+const PAGE_HASH={home:'home',database:'movies',rankings:'rank',people:'people',crowd:'crowd',stats:'insights'};
 function showPage(p,opts){
   if(!document.getElementById('page-'+p))p='home';
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.page===p));
   document.getElementById('page-'+p).classList.add('active');
   closeFilm();closeSearch();
-  const r={home:renderHome,database:()=>{renderTable();renderWL();},rankings:renderRankings,people:renderPeople,stats:renderStats};
+  const r={home:renderHome,database:()=>{renderTable();renderWL();},rankings:renderRankings,people:renderPeople,crowd:renderCrowd,stats:renderStats};
   try{r[p]&&r[p]();}catch(e){console.warn('render failed',e);}
   if(!(opts&&opts.keepScroll))window.scrollTo(0,0);
   const h='#'+PAGE_HASH[p];
@@ -4288,7 +4467,7 @@ function canonCast(){
 function refreshAll(){
   try{canonCast();}catch(e){}
   _castExtra=null;
-  [renderHome,renderTable,renderWL,renderRankings,renderPeople,renderStats].forEach(fn=>{try{fn();}catch(e){console.warn('render failed',e);}});
+  [renderHome,renderTable,renderWL,renderRankings,renderPeople,renderCrowd,renderStats].forEach(fn=>{try{fn();}catch(e){console.warn('render failed',e);}});
 }
 
 // ══════════ OVERLAYS ══════════
@@ -4627,11 +4806,11 @@ function buildFacts(D){
     facts.push({k:'Soft spot',h:b(hi[0])+' ranks best with me (average #'+Math.round(avg(hi[1].map(x=>x.rank)))+'). '+b(lo[0])+' has the toughest time (average #'+Math.round(avg(lo[1].map(x=>x.rank)))+').'});}
   const fresh=D.filter(x=>x.d&&x.f.y&&x.f.y>=+x.d.slice(0,4)-1);
   if(fresh.length)facts.push({k:'New releases',h:b(Math.round(fresh.length/N*100)+'%')+' of the diary is new releases ('+plural(fresh.length,'film')+' from the year I watched them, or the year before). The rest is catching up.'});
-  const cmp=rated.map(x=>{const m=metaOf(x.f);return m&&m.v>0&&m.n>=50?{x,diff:x.rating-m.v/2}:null;}).filter(Boolean);
+  const cmp=crowdRows();
   if(cmp.length>=10){const d=avg(cmp.map(c=>c.diff));
-    facts.push({k:'Me vs. the crowd',h:'I rate films '+b(Math.abs(d).toFixed(1)+'★ '+(d>=0?'higher':'lower'))+' than the TMDB audience on average.'});
+    facts.push({k:'Me vs. the crowd',h:'I rate films '+b(Math.abs(d).toFixed(1)+'★ '+(d>=0?'higher':'lower'))+' than the Letterboxd average.'});
     const hot=cmp.slice().sort((a,b2)=>a.diff-b2.diff)[0];
-    if(hot.diff<=-1)facts.push({k:'Hot take',h:'My biggest disagreement with the crowd: '+b(hot.x.f.t)+'. They say '+(metaOf(hot.x.f).v/2).toFixed(1)+'★, I say '+fmtRating(hot.x.rating)+'★.'});}
+    if(hot.diff<=-1)facts.push({k:'Hot take',h:'My biggest disagreement with the crowd: '+b(hot.x.f.t)+'. Letterboxd says '+hot.c.v.toFixed(1)+'★, I say '+fmtRating(hot.x.rating)+'★.'});}
 
   // ── How I watch: Tara, the theater, rewatches ──
   const lc1=t=>t.charAt(0).toLowerCase()+t.slice(1);
@@ -5043,19 +5222,19 @@ function renderTaste(){
     +(gTop?'<b>'+esc(gTop[0].toLowerCase())+'</b> ':'film ')+(dTop?'from the <b>'+dTop[0]+'s</b>':'')
     +(rated.length?', and I\'ll probably give it <b>'+fmtRating(avg(rated.map(x=>x.rating)))+' stars</b>.':'.')+'</p></div>';
 
-  // Me vs. the crowd (TMDB audience score, converted to a 5-star scale)
-  const cmp=rated.map(x=>{const m=metaOf(x.f);return m&&m.v>0&&m.n>=50?{x,crowd:m.v/2,diff:x.rating-m.v/2}:null;}).filter(Boolean);
+  // Me vs. the crowd (Letterboxd average; the Crowd page has every film)
+  const cmp=crowdRows().map(r=>({x:r.x,crowd:r.c.v,diff:r.diff}));
   let crowd;
   if(cmp.length<Math.min(10,rated.length)){
-    crowd='<div class="card"><div class="card-h">Me vs. the crowd</div><p class="sec-sub">Comparing my ratings with TMDB audience scores…</p></div>';
+    crowd='<div class="card"><div class="card-h">Me vs. the crowd</div><p class="sec-sub">Comparing my ratings with Letterboxd averages…</p></div>';
   }else{
     const d=avg(cmp.map(c=>c.diff));
     const pct=Math.max(4,Math.min(96,50+d/1.5*50));
     const row=(c)=>'<button class="duel-row" onclick="openFilm('+c.x.id+')">'+posterHTML(c.x.f,'w92')
-      +'<span style="min-width:0"><span class="duel-t" style="display:block">'+esc(c.x.f.t)+'</span><span class="duel-s">Me '+fmtRating(c.x.rating)+' · Crowd '+c.crowd.toFixed(1)+'</span></span>'
+      +'<span style="min-width:0"><span class="duel-t" style="display:block">'+esc(c.x.f.t)+'</span><span class="duel-s">Me '+fmtRating(c.x.rating)+' · Letterboxd '+c.crowd.toFixed(1)+'</span></span>'
       +'<span class="duel-d '+(c.diff>=0?'up':'dn')+'">'+(c.diff>=0?'+':'−')+Math.abs(c.diff).toFixed(1)+'</span></button>';
     const up=cmp.slice().sort((a,b)=>b.diff-a.diff).slice(0,4),dn=cmp.slice().sort((a,b)=>a.diff-b.diff).slice(0,4);
-    crowd='<div class="card"><div class="card-h">Me vs. the crowd<small>TMDB audience score, on a 5-star scale</small></div>'
+    crowd='<div class="card"><div class="card-h">Me vs. the crowd<small><a href="#crowd" onclick="showPage(\'crowd\');return false" style="color:var(--amber)">See every film →</a></small></div>'
       +'<div class="meter" role="img" aria-label="On average I rate films '+Math.abs(d).toFixed(1)+' stars '+(d>=0?'higher':'lower')+' than the crowd"><span class="meter-dot" style="left:'+pct+'%" data-l="'+(d>=0?'+':'−')+Math.abs(d).toFixed(1)+'★"></span></div>'
       +'<div class="meter-ends"><span>Tougher than the crowd</span><span>More generous</span></div>'
       +'<div class="duel" style="margin-top:1.4rem"><div><h4>Loved it more than most</h4>'+up.map(row).join('')+'</div><div><h4>Not buying the hype</h4>'+dn.map(row).join('')+'</div></div></div>';
