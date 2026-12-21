@@ -4490,7 +4490,8 @@ function renderHome(){
     {n:Math.round(mins/60)+'<small>hrs</small>',l:'Screen time',s:(mins/1440).toFixed(1)+' full days, all-time'},
     {n:avgR?avgR.toFixed(1)+'<small>★</small>':'–',l:'Average rating',s:'Across '+plural(rated.length,'rated film')},
     {n:st.cur+'<small>wk</small>',l:'Watch streak',s:'Weeks in a row with a film · best '+st.best,hl:st.cur>=4},
-    {n:WL.length,l:'On the watch list',s:wlMin?'About '+Math.round(wlMin/60)+' hours queued up':'Saved for later'}
+    (()=>{const tT=D.filter(x=>x.w.tg&&x.w.tara),nT=D.filter(x=>x.w.tg).length;
+      return {n:tT.length,l:'Watched with Tara',s:tT.length?'Avg. rank #'+Math.round(avg(tT.map(x=>x.rank)))+' · '+Math.round(tT.length/Math.max(1,nT)*100)+'% of tagged films':'Tag films to fill this in'};})()
   ];
   document.getElementById('statBand').innerHTML=cells.map(c=>'<div class="stat'+(c.hl?' hl':'')+'"><div class="stat-n">'+c.n+'</div><div class="stat-l">'+esc(c.l)+'</div><div class="stat-s">'+esc(c.s)+'</div></div>').join('');
 
