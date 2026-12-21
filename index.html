@@ -3879,8 +3879,6 @@ function _pplGrid(P){
     :'<p class="sec-sub" style="grid-column:1/-1">'+(_pplQ?'Nobody matches that search.':'Nobody has '+(_pplMin>1?_pplMin+' or more films':'a film')+' in the diary yet.')+'</p>';
   const more=document.getElementById('pplMore');
   if(more){more.style.display=list.length>24?'':'none';more.textContent=_pplAll?'Show the top 24':'Show all '+list.length;more.onclick=()=>setPpl('all',!_pplAll);}
-  const cnt=document.getElementById('pplCount');
-  if(cnt)cnt.textContent=plural(list.length,_pplRole==='actors'?'actor':'director')+(_pplMin>1?' with '+_pplMin+'+ films':'');
   hydratePosters();
   ensurePeopleSoon(shown.map(p=>p.name));
 }
@@ -3918,7 +3916,6 @@ function renderPeople(){
       +'<div class="seg sm" role="group" aria-label="Minimum films">'+seg(_pplMin,[[2,'2+ films'],[3,'3+'],[1,'Everyone']],'min')+'</div>'
       +'<div class="db-search-wrap ppl-find"><input class="db-search" id="pplFind" type="search" placeholder="Find a person…" value="'+esc(_pplQ)+'" oninput="pplSearch(this.value)" aria-label="Find a person"></div></div>'
     +'<div class="actor-sort-controls"><span class="db-tags-lbl">Sort by</span>'+sorts.map(s=>'<button class="db-sort'+(_pplSort===s[0]?' active':'')+'" onclick="setPpl(\'sort\',\''+s[0]+'\')">'+s[1]+'</button>').join('')+'</div>'
-    +'<div class="count-line" id="pplCount"></div>'
     +'<div class="ppl-grid" id="pplGrid"></div>'
     +'<div class="ppl-more-row"><button class="btn sm" id="pplMore" style="display:none"></button></div></section>';
 
