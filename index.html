@@ -1019,8 +1019,7 @@ button.actor-film-pill:hover,button.chip:hover{border-color:var(--amber-line);co
 <main id="page-people" class="page">
   <div class="wrap page-inner">
     <div class="page-head">
-      <div class="kicker">The company I keep</div>
-      <h1 class="page-title">Repeat <em>offenders</em></h1>
+      <h1 class="page-title">Favorite <em>Actors</em></h1>
       <p class="sec-sub" id="pplSub"></p>
     </div>
     <div id="pplBody"></div>
@@ -3890,8 +3889,8 @@ function renderPeople(){
   const P=peopleData();
   const A2=P.actors.filter(p=>p.n>=2),R2=P.dirs.filter(p=>p.n>=2);
   const sub=document.getElementById('pplSub');
-  if(sub)sub.textContent=P.N?plural(P.actors.length,'actor')+' and '+plural(P.dirs.length,'director')+' across '+plural(P.N,'film')+'. '
-    +A2.length+' of the actors and '+R2.length+' of the directors have turned up more than once.':'';
+  if(sub)sub.textContent=P.N?plural(A2.length,'actor')+' '+(A2.length===1?'has':'have')+' appeared in more than 1 film, and '
+    +plural(R2.length,'director')+' '+(R2.length===1?'has':'have')+' directed more than 1 film.':'';
   if(P.N<3){host.innerHTML='<div class="card"><p class="sec-sub">Log a few films and the people in them will show up here.</p></div>';return;}
 
   // ── Headline cards ──
